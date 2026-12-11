@@ -1,7 +1,7 @@
 import { behance, links } from "../data";
 
 const Card = ({ item, dup }) => (
-  <a className="bec" href={item.href} target="_blank" rel="noopener" tabIndex={dup ? -1 : undefined}>
+  <a className="bec" href={item.href} target="_blank" rel="noopener noreferrer" tabIndex={dup ? -1 : undefined}>
     <img src={item.image} alt={`${item.title}, ${item.text}`} width="808" height="632" loading="lazy" />
     <span className="bet">
       <b>{item.title}</b>
@@ -20,7 +20,7 @@ export default function Behance() {
           <br />
           {behance.title}
         </h2>
-        <a href={links.behance} target="_blank" rel="noopener">
+        <a href={links.behance} target="_blank" rel="noopener noreferrer">
           {behance.cta}
         </a>
       </div>

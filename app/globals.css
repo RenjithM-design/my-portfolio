@@ -315,16 +315,6 @@ nav.sm .ncv{margin-left:auto}
 .next .pimg{aspect-ratio:16/10}
 @media(max-width:760px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.cs{grid-template-columns:minmax(0,1fr)}.next{grid-template-columns:minmax(0,1fr);padding:20px 12px 12px}.gal{grid-template-columns:minmax(0,1fr)}.gal .wide{aspect-ratio:4/3}}
 
-.rmod{position:fixed;inset:0;z-index:100;background:rgb(10 10 12/.62);backdrop-filter:blur(6px);display:none;place-items:center;padding:20px}
-.rmod.open{display:grid}
-.rbox{background:var(--card);border-radius:20px;width:min(760px,100%);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgb(0 0 0/.35)}
-.rbar{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 20px;border-bottom:1px solid var(--line)}
-.rbar b{font:600 16px var(--font-geist),sans-serif;margin-right:auto}
-.rbar a,.rbar button{height:40px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;font:500 14px var(--font-inter),sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.rbar a.dk{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.rbar button{width:40px;padding:0;justify-content:center}
-.rscroll{overflow:auto;background:var(--panel);padding:16px}
-.rscroll img{display:block;width:100%;height:auto;border-radius:8px;background:#fff;box-shadow:0 4px 20px rgb(0 0 0/.08)}
 
 /* ---- Mobile fixes (added after the design port) ---- */
 /* the tilted hero cards stick out past the screen edge; stop sideways page scroll on phones */
@@ -346,13 +336,3 @@ html{overflow-x:clip}
   .ncv{padding:0 12px;gap:6px}
   .avail{font-size:11px}
 }
-@media(max-width:480px){
-  .rmod{padding:12px}
-  .rbar{padding:8px 8px 8px 14px;gap:8px}
-  .rbar b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rbar a,.rbar button{height:36px;white-space:nowrap}
-  .rbar a{padding:0 12px}
-  .rbar button{width:36px}
-  .rscroll{padding:10px}
-}
-@media(max-width:400px){.rbar .rname{display:none}}

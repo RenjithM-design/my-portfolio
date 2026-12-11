@@ -49,7 +49,7 @@ export default async function ProjectPage({ params }) {
           ))}
         </dl>
         {p.live && (
-          <a className="cta pill" href={p.live} style={{ padding: "7px 24px" }}>
+          <a className="cta pill" href={p.live} target="_blank" rel="noopener noreferrer" style={{ padding: "7px 24px" }}>
             View live template ↗
           </a>
         )}

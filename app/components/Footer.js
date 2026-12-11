@@ -25,14 +25,14 @@ export default function Footer() {
           <div>
             <small>Social</small>
             <div className="soc2">
-              <a href={links.linkedin} aria-label="LinkedIn">
+              <a href={links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                   <rect x="3" y="9" width="4" height="12" />
                   <circle cx="5" cy="5" r="2.2" />
                   <path d="M10 9h3.8v1.8c.6-1.1 2-2.1 4-2.1 3.3 0 4.2 2 4.2 5.2V21h-4v-6.3c0-1.5-.3-2.7-1.9-2.7-1.7 0-2.1 1.2-2.1 2.7V21h-4z" />
                 </svg>
               </a>
-              <a href={links.behance} aria-label="Behance" style={{ fontWeight: 700, fontSize: 15 }}>
+              <a href={links.behance} target="_blank" rel="noopener noreferrer" aria-label="Behance" style={{ fontWeight: 700, fontSize: 15 }}>
                 Bē
               </a>
               <ResumeLink className="cv">

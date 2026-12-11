@@ -2,7 +2,6 @@ import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
-import ResumeModal from "./components/ResumeModal";
 import { site } from "./data";
 
 const geist = Geist({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-geist" });
@@ -26,7 +25,6 @@ export default function RootLayout({ children }) {
         <Nav />
         <main>{children}</main>
         <Footer />
-        <ResumeModal />
       </body>
     </html>
   );
