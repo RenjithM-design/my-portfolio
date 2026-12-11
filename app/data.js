@@ -112,7 +112,7 @@ export const skills = [
 
 export const tools = [
   { name: "Figma", logo: "/img/logos/figma.png" },
-  { name: "Webflow", logo: "/img/logos/webflow.svg" },
+  { name: "Adobe XD", logo: "/img/logos/xd.svg" },
   { name: "Framer", logo: "/img/logos/framer.png" },
   { name: "Photoshop", logo: "/img/logos/photoshop.png" },
   { name: "Illustrator", logo: "/img/logos/illustrator.png" },
