@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renjith M Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a lead UI/UX designer, with a hero of stacked project cards, a grid of Webflow template case studies, an about panel, a timeline of skills and experience, expanding service cards and a black contact footer. Visitors browse projects and open case study pages. Clean light layout with grotesk type and 3D service illustrations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm studio portfolio, following the person's three reference screenshots
+   IDEA a designer's desk: project prints stacked in the hero slide down and lay out as the work grid
+   PICTURE the stacked tilted project cards, scroll-linked into the projects grid
+   COLOUR soft grey ground, near-black ink, grey second headline line; colour lives in the artworks
+   TYPE Geist display + Inter text + Geist Mono labels (from screenshot 3)
+   LAYOUT laptop: framed 1120px column, text left / stack right; phone: text, stack, button */
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f7,#0f0f10);--ink:light-dark(#0b0b0c,#f3f3f3);--grey:light-dark(#8b8b8f,#7d7d83);--mute:light-dark(#5e5e63,#a3a3aa);--line:light-dark(#e4e4e6,#232326);--panel:light-dark(#eeeeef,#19191b);--card:light-dark(#ffffff,#1f1f22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;position:relative}
+h1,h2,h3{font-family:"Geist",Inter,sans-serif;letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+main{max-width:1380px;margin:0 auto}
+.sec{padding:clamp(48px,7vw,104px) clamp(16px,4vw,48px)}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.02em}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px}
+.ava{width:34px;height:34px;border-radius:50%;overflow:hidden;flex:none;display:block;object-fit:cover;background:#0b0b0c}
+:focus-visible{outline:3px solid #ff5a3c;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="face" viewBox="0 0 100 100"><rect width="100" height="100" fill="#2b8a8a"/><path d="M14 100c0-24 16-36 36-36s36 12 36 36z" fill="#16161a"/><rect x="43" y="56" width="14" height="14" rx="6" fill="#b06f48"/><ellipse cx="50" cy="44" rx="19" ry="22" fill="#c8865c"/><path d="M30 42c-2-19 10-29 22-28 14 1 21 12 18 28-3-9-11-14-21-14-9 0-16 4-19 14z" fill="#16161a"/><circle cx="43" cy="46" r="5.5" fill="none" stroke="#16161a" stroke-width="2"/><circle cx="57" cy="46" r="5.5" fill="none" stroke="#16161a" stroke-width="2"/><path d="M48.5 46h3" stroke="#16161a" stroke-width="2"/><path d="M45 56q5 4 10 0" stroke="#16161a" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<style>
+nav{position:sticky;top:0;z-index:30;display:flex;justify-content:center;padding:18px 16px;pointer-events:none}
+.navpill{pointer-events:auto;position:relative;background:var(--card);border:1px solid var(--line);padding:6px;box-shadow:0 6px 24px rgb(0 0 0/.06);width:min(720px,100%);gap:10px;transition:width .5s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.navpill .ava{width:40px;height:40px}
+.who{display:grid;line-height:1.15;text-decoration:none;flex:none;padding-right:6px}
+.who b{font:600 16px "Geist",sans-serif;letter-spacing:-.01em}
+.who small{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.nlinks{display:flex;gap:4px;margin-left:auto;overflow:hidden;max-width:420px;opacity:1;transition:max-width .5s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.nlinks a{display:inline-flex;align-items:center;height:40px;padding:0 12px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
+.nlinks a:hover{background:var(--panel)}
+.ncv{display:inline-flex;align-items:center;gap:8px;flex:none;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;font-size:15px;height:40px;padding:0 18px;border-radius:999px;white-space:nowrap;transition:transform .2s}
+.ncv:hover{transform:translateY(-1px)}
+.ncv svg{width:15px;height:15px;transition:transform .2s}
+.ncv:hover svg{transform:translate(2px,-2px)}
+nav.sm .navpill{width:min(370px,100%);box-shadow:0 10px 30px rgb(0 0 0/.1)}
+nav.sm .nlinks{max-width:0;opacity:0;pointer-events:none}
+nav.sm .ncv{margin-left:auto}
+.dots{display:none;width:40px;height:40px;border:0;background:none;border-radius:999px;cursor:pointer;place-items:center;color:var(--ink);flex:none}
+.dots:hover{background:var(--panel)}
+.menu{position:absolute;top:calc(100% + 8px);right:0;min-width:200px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;display:none;box-shadow:0 16px 40px rgb(0 0 0/.12)}
+.menu.open{display:grid}
+.menu a{padding:11px 14px;border-radius:12px;text-decoration:none;font-weight:500}
+.menu a:hover{background:var(--panel)}
+@media(max-width:760px){.nlinks{display:none}.ncv{margin-left:auto}.dots{display:grid}.navpill,nav.sm .navpill{width:100%}}
+@media(max-width:420px){.who small{display:none}.ncv{padding:0 14px;font-size:14px}}
+</style>
+<nav id="nav"><div class="navpill pill">
+  <img class="ava" src="img/renjith-avatar-2.webp" alt="Renjith M" width="120" height="120">
+  <a class="who" href="#top"><b>Renjith M</b><small>Senior UI/UX Designer</small></a>
+  <div class="nlinks"><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#behance">Behance</a></div>
+  <a class="ncv" href="Renjith-M-Resume.pdf" data-resume><span>Resume</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <button class="dots" id="dots" aria-expanded="false" aria-label="Open menu"><svg width="22" height="8" viewBox="0 0 22 8"><circle cx="4" cy="4" r="3" fill="currentColor"/><circle cx="11" cy="4" r="3" fill="currentColor" opacity=".55"/><circle cx="18" cy="4" r="3" fill="currentColor" opacity=".55"/></svg></button>
+  <div class="menu" id="menu"><a href="#top">Home</a><a href="#projects">All projects</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#behance">Behance</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<main>
+<div id="home">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(24px,5vw,72px)}
+.avail{background:var(--card);border:1px solid var(--line);padding:6px 14px 6px 10px;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgb(0 0 0/.04)}
+.avail b{width:12px;height:12px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px #22c55e33}
+.hero h1{font-size:clamp(40px,5.8vw,78px);font-weight:600;letter-spacing:-.04em;line-height:1.04;margin:26px 0 30px}
+@media(min-width:821px){.hero h1,.hero h1 span{white-space:nowrap}}
+@media(max-width:820px){.hero h1{font-size:clamp(34px,10vw,52px)}}
+.hero h1 span{display:block;color:var(--grey)}
+.lead{font-size:18px;color:var(--grey);max-width:27em;margin:0 0 34px;line-height:1.5}
+.lead b{color:var(--ink);font-weight:600}
+.cta{background:#0b0b0c;color:#fff;text-decoration:none;font-weight:600;padding:7px 22px 7px 7px;min-height:48px;box-shadow:0 10px 24px rgb(0 0 0/.25),inset 0 1px 0 rgb(255 255 255/.15)}
+:root[data-theme=dark] .cta{background:#fff;color:#0b0b0c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cta{background:#fff;color:#0b0b0c}}
+.cta:hover{transform:translateY(-1px)}
+.stack{position:relative;height:clamp(300px,36vw,440px)}
+.sample{font-size:13px;color:var(--mute);margin-top:22px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.stack{height:clamp(260px,62vw,380px)}}
+</style>
+<section class="sec hero" id="top">
+  <div>
+    <span class="avail pill"><b></b>UI/UX Designer · Available for projects</span>
+    <h1><span>Design that</span>feels effortless.</h1>
+    <p class="lead"><b>Senior UI/UX designer with 7+ years of experience.</b> I design Webflow and Framer templates, client websites and mobile app screens, from wireframes to developer-ready handoff.</p>
+    <a class="cta pill" href="#work" style="padding:7px 26px">See selected work →</a>
+  </div>
+  <div class="stack" id="stack" aria-hidden="true"></div>
+</section>
+
+<style>
+.whead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.whead h2{font-size:clamp(34px,4.4vw,52px);font-weight:600}
+.whead p{margin:0;color:var(--mute);max-width:26em}
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,28px) 16px}
+.slot{display:block;aspect-ratio:4/3;border-radius:16px;background:var(--panel)}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;background:var(--card);border-radius:14px;padding:18px 20px;text-decoration:none;color:inherit;border:1px solid transparent;min-height:64px}
+.cap:hover{border-color:var(--line)}
+.cap h3{font-size:22px;font-weight:500;letter-spacing:-.02em}
+.cap span{color:var(--grey);font-size:14px;white-space:nowrap}
+.cap span i{display:inline-block;width:4px;height:4px;border-radius:50%;background:currentColor;margin:0 8px;vertical-align:middle;opacity:.6}
+@media(max-width:640px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="work" style="padding-top:clamp(24px,4vw,56px)">
+  <div class="whead"><h2>Latest projects</h2><p>Webflow templates I've designed, from research and wireframes to a launch-ready build.</p></div>
+  <div class="wgrid" id="wgrid"></div>
+  <div style="display:flex;justify-content:center;margin-top:36px"><a class="cta pill" href="#projects" style="padding:7px 26px 7px 26px">View all projects →</a></div>
+</section>
+
+<style>
+.prof{position:relative;margin-top:20px;background:var(--panel);border-radius:28px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,3vw,40px) clamp(20px,4vw,56px) clamp(24px,3vw,40px) clamp(16px,2vw,24px)}
+.pcard{background:var(--card);border-radius:22px;padding:12px 12px 20px;box-shadow:0 24px 50px rgb(0 0 0/.12);rotate:-4deg;margin:-56px 0 -8px -8px;max-width:420px}
+.pcard .photo{width:100%;height:auto;aspect-ratio:1/0.82;object-fit:cover;display:block;border-radius:8px;background:#0b0b0c}
+.pcard h3{font-size:clamp(26px,2.6vw,32px);font-weight:600;margin:16px 6px 4px}
+.pcard p{margin:0 6px;color:var(--mute);font-size:15px}
+.soc{display:flex;gap:10px;margin:16px 6px 0}
+.soc a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:var(--ink);background:var(--panel);transition:background .2s,transform .2s}
+.soc a svg{width:20px;height:20px;display:block;shape-rendering:geometricPrecision}
+.soc a:hover{background:light-dark(#e4e4e6,#2a2a2e);transform:translateY(-2px)}
+.soc a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.statement{font:500 clamp(24px,2.3vw,31px)/1.18 "Geist",sans-serif;letter-spacing:-.035em;margin:0 0 clamp(32px,5vw,64px);color:var(--ink)}
+.statement span{color:light-dark(#a8a8ad,#6c6c72)}
+.tlabel{font-size:14px;color:var(--grey);margin-bottom:14px}
+.marq{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mtrack{display:flex;gap:40px;width:max-content;animation:mq 26s linear infinite}
+.marq:hover .mtrack{animation-play-state:paused}
+.logo{display:flex;align-items:center;gap:12px;font:500 19px "Geist",sans-serif;white-space:nowrap;color:var(--ink)}
+.logo svg,.logo img{width:28px;height:28px;flex:none;display:block}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:820px){.prof{grid-template-columns:minmax(0,1fr);padding:20px 16px 28px}.pcard{margin:-40px auto 0;max-width:360px}}
+</style>
+<section class="sec" id="about">
+  <div class="prof">
+    <div class="pcard">
+      <img class="photo" src="img/renjith-portrait.webp" alt="Portrait of Renjith M" width="1000" height="820" loading="lazy">
+      <h3>Renjith M</h3>
+      <p>Senior UI/UX Designer · Palakkad, Kerala</p>
+      <div class="soc">
+        <a href="https://www.linkedin.com/in/renjith-m" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56z"/></svg></a>
+        <a href="https://www.behance.net/renjithm" target="_blank" rel="noopener" aria-label="Behance" title="Behance"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.4 6.2c.7 0 1.3.06 1.86.18.56.12 1.03.32 1.43.59.4.27.7.63.92 1.08.22.45.33 1 .33 1.65 0 .71-.16 1.3-.49 1.77-.32.47-.8.86-1.43 1.16.87.25 1.52.69 1.94 1.31.43.63.64 1.38.64 2.26 0 .71-.14 1.33-.41 1.84-.28.52-.65.94-1.12 1.27-.47.33-1 .57-1.61.73-.6.16-1.22.23-1.86.23H.5V6.2zm-.4 5.3c.55 0 1.01-.13 1.37-.4.36-.26.54-.69.54-1.28 0-.33-.06-.6-.18-.8a1.3 1.3 0 0 0-.47-.5 1.96 1.96 0 0 0-.68-.25 4.1 4.1 0 0 0-.8-.07H3.55v3.3zm.18 5.58c.3 0 .59-.03.86-.09.27-.06.52-.16.73-.3.21-.15.38-.34.5-.58.13-.24.19-.55.19-.93 0-.73-.21-1.26-.62-1.57-.41-.32-.96-.47-1.64-.47H3.55v3.94zm10.22-.04c.42.41 1.03.62 1.82.62.56 0 1.05-.14 1.46-.43.4-.28.65-.58.75-.9h2.49c-.4 1.24-1.01 2.12-1.83 2.66-.82.53-1.82.8-2.99.8-.81 0-1.54-.13-2.19-.39a4.55 4.55 0 0 1-1.64-1.11 5 5 0 0 1-1.04-1.71 6.3 6.3 0 0 1-.37-2.2c0-.77.13-1.49.38-2.15.25-.66.61-1.24 1.07-1.72.46-.48 1.01-.86 1.65-1.14a5.3 5.3 0 0 1 2.12-.41c.86 0 1.62.17 2.27.51.64.34 1.17.79 1.59 1.36.41.57.71 1.22.89 1.95.18.73.25 1.49.2 2.29h-7.43c0 .8.27 1.57.8 1.97zm3.25-5.4c-.33-.37-.9-.56-1.58-.56-.44 0-.81.07-1.1.22-.3.15-.53.34-.71.56-.18.23-.3.46-.37.71-.07.25-.11.47-.13.67h4.6c-.13-.72-.37-1.24-.71-1.6zM14.5 6.9h5.77v1.4H14.5z"/></svg></a>
+        <a href="mailto:renjith95m@gmail.com" aria-label="Email renjith95m@gmail.com" title="renjith95m@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <p class="statement">From client brief to developer-ready handoff, I design websites, templates and app screens that <span>look polished and feel easy to use.</span></p>
+      <div class="tlabel mono">What I do</div>
+      <div class="marq"><div class="mtrack" id="mtrack"></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tl{position:relative;display:grid;gap:14px}
+.rail{position:absolute;left:calc(clamp(150px,24%,280px) + 20px);top:8px;bottom:8px;width:2px;background:var(--line);border-radius:2px}
+.rail i{position:absolute;inset:0 0 auto 0;height:0;background:var(--ink);border-radius:2px}
+.row{display:grid;grid-template-columns:clamp(150px,24%,280px) 42px minmax(0,1fr);align-items:start}
+.lab{justify-self:start;border:1px solid var(--line);background:var(--card);padding:7px 14px;font-size:15px;border-radius:4px;display:flex;align-items:center;gap:8px;position:sticky;top:96px}
+.lab::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--grey)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ink);justify-self:center;margin-top:12px;position:relative;z-index:1;box-shadow:0 0 0 4px var(--bg)}
+.box{background:var(--panel);border-radius:14px;padding:clamp(20px,2.4vw,28px)}
+.box p{margin:0;color:var(--mute);font-size:17px;line-height:1.65}
+.mrow{display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 26px;font-size:14px}
+.mrow a{text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.mrow a:hover{text-decoration:underline}
+.nums{display:flex;flex-wrap:wrap;gap:20px clamp(40px,6vw,72px)}
+.nums b{display:block;font:600 clamp(30px,3.2vw,38px)/1 "Geist Mono",monospace;letter-spacing:-.02em}
+.nums span{font-size:13px;color:var(--mute);display:block;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);background:var(--card);padding:7px 11px;font-size:14px;border-radius:4px}
+.skl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
+:root{--sk1:light-dark(#3a3a40,#e6e6ea);--sk2:light-dark(#adadb3,#6a6a72)}
+.sk{display:flex;align-items:center;gap:16px;font:500 17px "Geist",Inter,sans-serif;color:var(--ink)}
+.sk svg{width:28px;height:28px;flex:none}
+@media(max-width:560px){.skl{grid-template-columns:minmax(0,1fr)}}
+.tools{display:flex;flex-wrap:wrap;gap:14px 18px;margin-top:22px;align-items:center}
+.tool{position:relative;display:block;width:36px;height:36px}
+.tool i{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background:var(--ink);color:var(--bg);transition:transform .2s}
+.tool:hover i{transform:translateY(-2px)}
+.tool b{position:absolute;bottom:calc(100% + 8px);left:50%;translate:-50% 0;background:var(--ink);color:var(--bg);font:500 12px Inter,sans-serif;padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.tool:hover b,.tool:focus-visible b{opacity:1}
+.tool svg{width:18px;height:18px}
+.tool i.lg{background:none}
+.tool i.lg img{width:36px;height:36px;object-fit:contain;display:block;border-radius:9px}
+.ent+.ent{margin-top:30px}
+.ent .when{font-size:14px;color:var(--mute)}
+.ent .what{font-size:15px;margin:8px 0 8px;color:var(--ink);font-weight:500}
+#exp,#edu{padding:8px}
+#exp .ent,#edu .ent{padding:16px 18px;border-radius:10px;transition:background .25s,box-shadow .25s}
+#exp .ent+.ent{margin-top:4px}
+#exp .ent:hover,#edu .ent:hover{background:var(--card);box-shadow:0 1px 3px rgb(0 0 0/.05)}
+@media(max-width:700px){.rail{left:4px}.row{grid-template-columns:22px minmax(0,1fr);row-gap:10px}.lab{grid-column:2;position:static}.dot{grid-row:1;grid-column:1;justify-self:start;margin-left:0}.box{grid-column:2}.nums{grid-template-columns:repeat(auto-fit,minmax(7em,1fr))}}
+</style>
+<section class="sec" id="experience">
+  <div class="tl" id="tl">
+    <div class="rail"><i id="fill"></i></div>
+    <div class="row"><div class="lab mono">About myself</div><div class="dot"></div><div class="box">
+      <p>Senior UI/UX Designer with 7+ years of experience in Webflow and Framer templates, client websites, mobile app screens and brand assets. Strong in Figma design systems, responsive web design and developer-ready handoff.</p>
+      <div class="mrow mono">
+        <a href="Renjith-M-Resume.pdf" data-resume><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.95A6 6 0 0 1 18 9a4.5 4.5 0 0 1 0 9"/><path d="M12 12v8M9 17l3 3 3-3"/></svg>Download CV</a>
+        <a href="https://www.linkedin.com/in/renjith-m"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn: renjith-m</a>
+        
+        <a href="#contact"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>renjith95m@gmail.com</a>
+      </div>
+      <div class="nums mono"><div><b>7+</b><span>Years of experience</span></div><div><b>20+</b><span>Templates shipped</span></div><div><b>5+</b><span>Client websites</span></div></div>
+    </div></div>
+    <div class="row"><div class="lab mono">Skills</div><div class="dot"></div><div class="box"><div class="chips mono" id="chips"></div><div class="tools" id="tools"></div></div></div>
+    <div class="row"><div class="lab mono">Experience</div><div class="dot"></div><div class="box mono-ents" id="exp"></div></div>
+    <div class="row"><div class="lab mono">Education</div><div class="dot"></div><div class="box" id="edu"></div></div>
+  </div>
+</section>
+
+<style>
+.svc-h{text-align:center;max-width:720px;margin:0 auto clamp(32px,5vw,56px)}
+.svc-h h2{font-size:clamp(36px,5vw,64px);font-weight:600}
+.svc-h h2 span{color:var(--grey)}
+.svc-h p{color:var(--mute);margin:18px auto 0;max-width:30em}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sc{background:var(--card);border-radius:20px;padding:6px;display:flex;flex-direction:column;cursor:pointer;border:0;text-align:left;font:inherit;color:inherit;transition:box-shadow .3s}
+.sc .im{width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.sc .im svg{width:100%;height:100%;display:block}
+.sc .im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.sc:hover .im img{transform:scale(1.04)}
+.sc .tx{margin-top:auto;padding:24px 0 0}
+.sc h3,.sc .more p{padding:0 12px}
+.sc:not(.on) .tx{padding-bottom:14px}
+.sc h3{font-size:24px;font-weight:500;letter-spacing:-.025em}
+.sc .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.sc .more>div{overflow:hidden}
+.sc .more p{margin:14px 0 22px;color:var(--mute);font-size:15px;line-height:1.5;max-width:30ch}
+.tline{background:#000;color:#fff;border-radius:12px;padding:15px 16px;font-size:15px;margin:0;white-space:nowrap}
+.tline b{font-weight:600}
+.tline span{color:#9a9aa0;margin-right:8px}
+.sc.on .im{width:52%}
+.sc.on .more{grid-template-rows:1fr}
+.sc:not(.on):hover{box-shadow:0 10px 30px rgb(0 0 0/.06)}
+@media(max-width:900px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sgrid{grid-template-columns:minmax(0,1fr)}.sc .im,.sc.on .im{width:100%;aspect-ratio:16/10}.sc .more{grid-template-rows:1fr}}
+</style>
+<style>
+.beh{width:100vw;margin-left:calc(50% - 50vw);background-color:var(--bg);color:var(--ink);position:relative;padding:clamp(72px,10vw,150px) 0 clamp(40px,6vw,74px);margin-top:0;
+}
+#experience{padding-bottom:0}
+.beh-h{max-width:1380px;margin:0 auto 22px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.beh-h h2{font:600 clamp(32px,4.4vw,56px)/1.04 "Geist",sans-serif;letter-spacing:-.035em;margin:0}
+.beh-h h2 span{color:var(--grey)}
+.beh-h a{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;font-size:15px;transition:transform .2s}
+.beh-h a:hover{transform:translateY(-1px)}
+.bewrap{position:relative;overflow:hidden;padding:28px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.betrack{display:flex;gap:24px;width:max-content;animation:bescroll 48s linear infinite}
+.bewrap:hover .betrack{animation-play-state:paused}
+@keyframes bescroll{to{transform:translateX(calc(-50% - 12px))}}
+.bec{position:relative;flex:none;width:clamp(260px,26vw,380px);aspect-ratio:808/632;border-radius:12px;overflow:hidden;background:var(--card);padding:6px;display:block;box-shadow:0 1px 2px rgb(0 0 0/.04)}
+.bec img{width:100%;height:100%;object-fit:cover;display:block;border-radius:8px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.bec{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.bec:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgb(0 0 0/.08)}
+.bet{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:rgb(10 10 12/.72);backdrop-filter:blur(10px);font-size:13px;color:#b9b9bf;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.bet b{color:#fff;font-weight:600;font-size:15px;margin-right:4px}
+.bet i{margin-left:auto;font-style:normal;color:#fff}
+.bec:hover .bet,.bec:focus-visible .bet{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.bewrap{overflow-x:auto}}
+@media (hover:none){.bet{opacity:1;transform:none}}
+</style>
+<section class="beh" id="behance">
+  <div class="beh-h"><h2><span>Latest work</span><br>on Behance.</h2><a href="https://www.behance.net/renjithm" target="_blank" rel="noopener">View Behance profile ↗</a></div>
+  <div class="bewrap"><div class="betrack"><a class="bec" href="https://www.behance.net/gallery/259746305/VoltsFlow-Electrician-Webflow-Template" target="_blank" rel="noopener"><img src="img/be-voltsflow.webp" alt="VoltsFlow, Electrician Webflow template" width="808" height="632" loading="lazy"><span class="bet"><b>VoltsFlow</b>Electrician Webflow template<i>↗</i></span></a><a class="bec" href="https://www.behance.net/gallery/259745585/SecureFlow-Cybersecurity-Webflow-Template" target="_blank" rel="noopener"><img src="img/be-secureflow.webp" alt="SecureFlow, Cybersecurity Webflow template" width="808" height="632" loading="lazy"><span class="bet"><b>SecureFlow</b>Cybersecurity Webflow template<i>↗</i></span></a><a class="bec" href="https://www.behance.net/gallery/259687729/dizpatch-Food-Delivery-App-UIUX-Case-Study" target="_blank" rel="noopener"><img src="img/be-dizpatch.webp" alt="dizpatch, Food delivery app UI/UX" width="808" height="632" loading="lazy"><span class="bet"><b>dizpatch</b>Food delivery app UI/UX<i>↗</i></span></a><a class="bec" href="https://www.behance.net/gallery/259685931/Fieldly-Smart-Farm-Management-Dashboard-UIUX" target="_blank" rel="noopener"><img src="img/be-fieldly.webp" alt="Fieldly, Smart farm dashboard UI/UX" width="808" height="632" loading="lazy"><span class="bet"><b>Fieldly</b>Smart farm dashboard UI/UX<i>↗</i></span></a><a class="bec" href="https://www.behance.net/gallery/259646729/GrassFlow-Landscaping-Gardening-Webflow-Template" target="_blank" rel="noopener"><img src="img/be-grassflow.webp" alt="GrassFlow, Landscaping Webflow template" width="808" height="632" loading="lazy"><span class="bet"><b>GrassFlow</b>Landscaping Webflow template<i>↗</i></span></a><a class="bec" href="https://www.behance.net/gallery/259645103/Ruchi-Food-Delivery-App-UIUX-Case-Study" target="_blank" rel="noopener"><img src="img/be-ruchi.webp" alt="Ruchi, Food delivery app UI/UX" width="808" height="632" loading="lazy"><span class="bet"><b>Ruchi</b>Food delivery app UI/UX<i>↗</i></span></a><span class="bedup" aria-hidden="true" style="display:contents"><a tabindex="-1" class="bec" href="https://www.behance.net/gallery/259746305/VoltsFlow-Electrician-Webflow-Template" target="_blank" rel="noopener"><img src="img/be-voltsflow.webp" alt="VoltsFlow, Electrician Webflow template" width="808" height="632" loading="lazy"><span class="bet"><b>VoltsFlow</b>Electrician Webflow template<i>↗</i></span></a><a tabindex="-1" class="bec" href="https://www.behance.net/gallery/259745585/SecureFlow-Cybersecurity-Webflow-Template" target="_blank" rel="noopener"><img src="img/be-secureflow.webp" alt="SecureFlow, Cybersecurity Webflow template" width="808" height="632" loading="lazy"><span class="bet"><b>SecureFlow</b>Cybersecurity Webflow template<i>↗</i></span></a><a tabindex="-1" class="bec" href="https://www.behance.net/gallery/259687729/dizpatch-Food-Delivery-App-UIUX-Case-Study" target="_blank" rel="noopener"><img src="img/be-dizpatch.webp" alt="dizpatch, Food delivery app UI/UX" width="808" height="632" loading="lazy"><span class="bet"><b>dizpatch</b>Food delivery app UI/UX<i>↗</i></span></a><a tabindex="-1" class="bec" href="https://www.behance.net/gallery/259685931/Fieldly-Smart-Farm-Management-Dashboard-UIUX" target="_blank" rel="noopener"><img src="img/be-fieldly.webp" alt="Fieldly, Smart farm dashboard UI/UX" width="808" height="632" loading="lazy"><span class="bet"><b>Fieldly</b>Smart farm dashboard UI/UX<i>↗</i></span></a><a tabindex="-1" class="bec" href="https://www.behance.net/gallery/259646729/GrassFlow-Landscaping-Gardening-Webflow-Template" target="_blank" rel="noopener"><img src="img/be-grassflow.webp" alt="GrassFlow, Landscaping Webflow template" width="808" height="632" loading="lazy"><span class="bet"><b>GrassFlow</b>Landscaping Webflow template<i>↗</i></span></a><a tabindex="-1" class="bec" href="https://www.behance.net/gallery/259645103/Ruchi-Food-Delivery-App-UIUX-Case-Study" target="_blank" rel="noopener"><img src="img/be-ruchi.webp" alt="Ruchi, Food delivery app UI/UX" width="808" height="632" loading="lazy"><span class="bet"><b>Ruchi</b>Food delivery app UI/UX<i>↗</i></span></a></span></div></div>
+</section>
+<section class="sec" id="services" hidden>
+  <div class="svc-h"><h2><span>Here's what I can</span><br>help you with.</h2><p>From UX research and wireframes to polished UI and design QA, I cover the whole process so your product feels considered at every step.</p></div>
+  <div class="sgrid" id="sgrid"></div>
+</section>
+
+</div>
+<div id="view" hidden></div>
+
+</main>
+
+<style>
+.ft{background:#000;color:#fff;margin-top:clamp(24px,4vw,48px)}
+.ft .in{max-width:1380px;margin:0 auto;padding:clamp(56px,8vw,112px) clamp(16px,4vw,48px) 28px}
+.ft h2{font-size:clamp(40px,5.6vw,72px);font-weight:500;letter-spacing:-.035em;line-height:1.02}
+.ft h2 span{display:block;color:#8a8a8f}
+.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(40px,5vw,64px);padding-bottom:clamp(32px,4vw,48px);border-bottom:1px solid #26262a;align-items:start}
+@media(min-width:761px){.fcols>div:last-child{justify-self:end}}
+.fcols small{display:block;color:#8a8a8f;font-size:14px;margin-bottom:10px}
+.fcols a.v{color:#fff;text-decoration:none;font-size:18px;overflow-wrap:anywhere}
+.fcols a.v:hover{text-decoration:underline}
+.soc2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.soc2 a{width:44px;height:44px;border-radius:10px;border:1px solid #2e2e33;display:grid;place-items:center;color:#fff;text-decoration:none;background:#0c0c0e}
+.soc2 a:hover{background:#1a1a1d}
+.soc2 a.cv{width:auto;padding:0 18px;gap:10px;display:inline-flex;background:#fff;color:#000;font-weight:600;font-size:15px;border-color:#fff}
+.soc2 a.cv:hover{background:#e8e8ea}
+.fbot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:22px;font-size:13px}
+.fbot .mono{color:#a3a3a8;font-size:12px}
+.fbot a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:10px;font-weight:500;min-height:44px}
+.fbot a i{width:30px;height:30px;border-radius:50%;background:#2a2a2e;display:grid;place-items:center;font-style:normal}
+.fbot a:hover i{background:#3a3a3f}
+@media(max-width:760px){.fcols{grid-template-columns:minmax(0,1fr);gap:28px}}
+</style>
+<footer class="ft" id="contact"><div class="in">
+  <h2>Let's design<span>incredible work together.</span></h2>
+  <div class="fcols">
+    <div><small>Email</small><a class="v" href="mailto:renjith95m@gmail.com">renjith95m@gmail.com</a></div>
+    <div><small>Call me</small><a class="v" href="tel:+919048159678">+91 90481 59678</a></div>
+    <div><small>Social</small><div class="soc2">
+      <a href="https://www.linkedin.com/in/renjith-m" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="5" r="2.2"/><path d="M10 9h3.8v1.8c.6-1.1 2-2.1 4-2.1 3.3 0 4.2 2 4.2 5.2V21h-4v-6.3c0-1.5-.3-2.7-1.9-2.7-1.7 0-2.1 1.2-2.1 2.7V21h-4z"/></svg></a>
+      <a href="https://www.behance.net/renjithm" aria-label="Behance" style="font-weight:700;font-size:15px">Bē</a>
+      <a class="cv" href="Renjith-M-Resume.pdf" data-resume>Resume <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></svg></a>
+    </div></div>
+  </div>
+  <div class="fbot"><span class="mono">© 2026 Renjith M — All rights reserved</span><a href="#top">Back to top <i>↑</i></a></div>
+</div></footer>
+
+<div id="fly" style="position:absolute;left:0;top:0;width:0;height:0;z-index:20;pointer-events:none" aria-hidden="true"></div>
+
+<style>
+.fc{position:absolute;left:0;top:0;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgb(0 0 0/.18);transform-origin:center;will-change:transform;backface-visibility:hidden;background:#ddd}
+.fc svg{width:100%;height:100%;display:block}
+.fc img,.pimg img,.hero-img img,.pair img,.gal2 img{width:100%;height:100%;object-fit:cover;display:block}
+.gal2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:clamp(40px,6vw,80px)}
+.gal2 div{border-radius:16px;overflow:hidden;aspect-ratio:4/3}
+@media(max-width:760px){.gal2{grid-template-columns:minmax(0,1fr)}}
+.vw{padding:clamp(24px,4vw,56px) clamp(16px,4vw,48px) clamp(48px,7vw,96px)}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:500;font-size:15px}
+.back:hover{border-color:var(--grey)}
+.vh{margin:28px 0 clamp(28px,4vw,48px);max-width:760px}
+.vh h1{font-size:clamp(44px,6.4vw,84px);font-weight:600}
+.vh h1 span{color:var(--grey)}
+.vh p{font-size:18px;color:var(--mute);margin:20px 0 0;max-width:34em}
+.fc img,.pimg img{transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s}
+.fc.hov img,.pc:hover img,.pc:focus-visible img{transform:scale(1.06);filter:brightness(.82)}
+.vp{position:absolute;left:50%;bottom:22px;translate:-50% 14px;opacity:0;background:#fff;color:#0b0b0c;font:600 15px Inter,sans-serif;padding:11px 18px 11px 20px;border-radius:999px;display:inline-flex;gap:8px;align-items:center;box-shadow:0 10px 30px rgb(0 0 0/.25);transition:opacity .35s,translate .45s cubic-bezier(.2,.8,.2,1);pointer-events:none;white-space:nowrap}
+.vp b{width:22px;height:22px;border-radius:50%;background:#0b0b0c;color:#fff;display:grid;place-items:center;font-size:12px}
+.fc.hov .vp,.pc:hover .vp,.pc:focus-visible .vp{opacity:1;translate:-50% 0}
+.pc{position:relative}
+.cap em{font-style:normal;display:inline-block;margin-left:10px;color:var(--ink);opacity:0;translate:-6px 0;transition:opacity .3s,translate .3s}
+.wgrid>div:hover .cap em{opacity:1;translate:0 0}
+.wgrid>div:hover .cap{border-color:var(--line)}
+@media(hover:none){.vp{display:none}}
+.pimg{display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden}
+.pimg svg{width:100%;height:100%;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pimg:hover svg{transform:scale(1.03)}
+.count{font:500 14px "Geist Mono",monospace;color:var(--grey);text-transform:uppercase}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:clamp(20px,3vw,32px)}
+.meta div{background:var(--card);border-radius:14px;padding:16px 18px}
+.meta small{display:block;font:500 12px "Geist Mono",monospace;text-transform:uppercase;color:var(--grey);margin-bottom:6px}
+.meta b{font-weight:500}
+.hero-img{aspect-ratio:16/9;border-radius:20px;overflow:hidden}
+.hero-img svg{width:100%;height:100%;display:block}
+.cs{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);padding:clamp(40px,6vw,80px) 0;border-bottom:1px solid var(--line)}
+.cs h2{font-size:clamp(28px,3vw,36px);font-weight:600}
+.cs p{margin:0;font-size:17px;color:var(--mute)}
+.cs ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.cs li{background:var(--panel);border-radius:12px;padding:14px 18px 14px 46px;position:relative}
+.cs li::before{content:"";position:absolute;left:18px;top:21px;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-top:clamp(40px,6vw,80px)}
+.gal .wide{grid-column:1/-1;aspect-ratio:16/8}
+.gal>div{border-radius:16px;overflow:hidden;aspect-ratio:4/3}
+.gal svg{width:100%;height:100%;display:block}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 0 clamp(20px,3vw,32px);border-top:1px solid var(--line)}
+.kv div{padding:16px 16px 16px 0}
+.kv dt{font:500 12px "Geist Mono",monospace;text-transform:uppercase;color:var(--grey);margin-bottom:6px}
+.kv dd{margin:0;font-weight:500;font-size:17px}
+.sl{align-self:start;position:sticky;top:96px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dft{font:500 12px "Geist Mono",monospace;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px dashed var(--grey);color:var(--grey)}
+.ld{font-size:19px!important;color:var(--ink)!important;font-weight:600;margin:0 0 18px!important;line-height:1.45}
+.bl{margin:0;padding:0 0 0 20px;display:grid;gap:10px;color:var(--mute);font-size:17px}
+.bl li::marker{color:var(--ink)}
+.pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pil div{background:var(--card);border-radius:14px;padding:20px}
+.pil h3{font-size:19px;font-weight:600;margin-bottom:8px}
+.pil p{font-size:15px!important}
+.stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:clamp(40px,6vw,80px) 0;border-bottom:1px solid var(--line)}
+.stats3 div{background:var(--card);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.stats3 b{display:block;font:600 clamp(44px,6vw,72px)/1 "Geist",sans-serif;letter-spacing:-.03em}
+.stats3 span{display:block;margin-top:12px;color:var(--mute)}
+.stats3 .empty{background:none;border:1.5px dashed var(--line)}
+.stats3 .empty b{color:var(--grey)}
+.proc{display:grid;gap:28px}
+.step h3{font-size:22px;font-weight:600;margin-bottom:12px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair.one{grid-template-columns:minmax(0,1fr)}
+.pair div{border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+.pair.one div{aspect-ratio:16/9}
+.pair svg{width:100%;height:100%;display:block}
+@media(max-width:760px){.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.pil,.stats3{grid-template-columns:minmax(0,1fr)}.sl{position:static}.pair{grid-template-columns:minmax(0,1fr)}}
+.cs3 .c3h{max-width:820px;margin:28px auto clamp(32px,5vw,56px);text-align:center}
+.cs3 .c3h h1{font-size:clamp(52px,8vw,104px);font-weight:600}
+.cs3 .c3h>p{font-size:19px;color:var(--mute);margin:22px auto 32px;max-width:36em}
+.cs3 .kv{text-align:left;border-bottom:1px solid var(--line);margin-bottom:28px}
+.irow{display:grid;gap:14px;margin:14px 0}
+.irow>div{border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--panel)}
+.irow img,.irow svg{width:100%;height:100%;object-fit:cover;display:block}
+.irow.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.irow.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.irow.n1>div{aspect-ratio:16/9}
+.irow.big3.n3{grid-template-columns:2fr 1fr 1fr}
+.irow.ap>div{aspect-ratio:16/10!important;border-radius:16px}
+.irow.big3.n3>div:first-child{aspect-ratio:auto}
+.irow.big3.n3>div{aspect-ratio:3/4}
+.tx{max-width:820px;margin:0 auto;padding:clamp(40px,6vw,80px) 0 clamp(24px,3vw,40px)}
+.tx h2{font-size:clamp(30px,3.4vw,42px);font-weight:600;margin-bottom:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tx>p{font-size:18px;color:var(--mute);margin:0;line-height:1.65}
+.tx .res{padding:16px 0;border-top:1px solid var(--line);color:var(--ink)}
+.tx .res:last-child{border-bottom:1px solid var(--line)}
+.st4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:clamp(24px,4vw,48px) 0}
+.st4 div{background:var(--card);border-radius:18px;padding:clamp(18px,2.4vw,28px)}
+.st4 b{display:block;font:600 clamp(44px,5.4vw,68px)/1 "Geist",sans-serif;letter-spacing:-.03em}
+.st4 span{display:block;margin-top:12px;color:var(--mute);font-size:15px}
+.st4 .empty{background:none;border:1.5px dashed var(--line)}.st4 .empty b{color:var(--grey)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:3em minmax(0,1fr);gap:0 12px;padding:18px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:600;font-size:15px}
+.steps h3{font-size:20px;font-weight:600;margin:4px 0 6px}
+.steps p{margin:0;color:var(--mute);font-size:17px}
+@media(max-width:760px){.irow.n3,.irow.n2,.irow.big3.n3{grid-template-columns:minmax(0,1fr)}.irow.big3.n3>div,.irow>div{aspect-ratio:4/3}.st4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:clamp(48px,7vw,96px);background:var(--card);border-radius:24px;padding:12px 12px 12px clamp(20px,3vw,40px);text-decoration:none}
+.next small{font:500 13px "Geist Mono",monospace;text-transform:uppercase;color:var(--grey)}
+.next h3{font-size:clamp(32px,4vw,52px);font-weight:600;margin-top:10px}
+.next .pimg{aspect-ratio:16/10}
+@media(max-width:760px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.cs{grid-template-columns:minmax(0,1fr)}.next{grid-template-columns:minmax(0,1fr);padding:20px 12px 12px}.gal{grid-template-columns:minmax(0,1fr)}.gal .wide{aspect-ratio:4/3}}
+</style>
+<style>
+.rmod{position:fixed;inset:0;z-index:100;background:rgb(10 10 12/.62);backdrop-filter:blur(6px);display:none;place-items:center;padding:20px}
+.rmod.open{display:grid}
+.rbox{background:var(--card);border-radius:20px;width:min(760px,100%);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgb(0 0 0/.35)}
+.rbar{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 20px;border-bottom:1px solid var(--line)}
+.rbar b{font:600 16px "Geist",sans-serif;margin-right:auto}
+.rbar a,.rbar button{height:40px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;font:500 14px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.rbar a.dk{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rbar button{width:40px;padding:0;justify-content:center}
+.rscroll{overflow:auto;background:var(--panel);padding:16px}
+.rscroll img{display:block;width:100%;height:auto;border-radius:8px;background:#fff;box-shadow:0 4px 20px rgb(0 0 0/.08)}
+</style>
+<div class="rmod" id="rmod" role="dialog" aria-modal="true" aria-label="Resume"><div class="rbox">
+  <div class="rbar"><b>Resume — Renjith M</b><a class="dk" href="Renjith-M-Resume.pdf" target="_blank" rel="noopener">Open PDF</a><button type="button" id="rclose" aria-label="Close">&#x2715;</button></div>
+  <div class="rscroll"><img src="img/resume-2.webp" alt="Resume of Renjith M, Senior UI/UX Designer" loading="lazy" width="1653" height="2339"></div>
+</div></div>
+<script>
+{
+const ALL=[
+ {id:"bitflow",t:"BitFlow",k:"Crypto & blockchain",y:"Webflow",s:6,live:"https://bitflow-template.webflow.io/home"},
+ {id:"glowflow",t:"GlowFlow",k:"Skincare ecommerce",y:"Webflow",s:10,live:"https://glowflow-template.webflow.io/home"},
+ {id:"healiflow",t:"HealiFlow",k:"Healthcare",y:"Webflow",s:11,live:"https://healiflow-template.webflow.io/home"},
+ {id:"lumoflow",t:"LumoFlow",k:"Creative agency",y:"Webflow",s:7,live:"https://lumoflow-template.webflow.io/home"},
+ {id:"voltsflow",t:"VoltsFlow",k:"Electrical services",y:"Webflow",s:8,live:"https://voltsflow-template.webflow.io/home"},
+ {id:"industryflow",t:"IndustryFlow",k:"Manufacturing",y:"Webflow",s:9,live:"https://industryflow-template.webflow.io/home"},
+ {id:"rooflow",t:"RooFlow",k:"Roofing services",y:"Webflow",s:12,live:"https://rooflow-template.webflow.io/home"}
+];
+const P=ALL.slice(0,4);
+/* placeholder covers: abstract website layouts in a browser frame (layout 0/1 desktop, 2 mobile screens) */
+const CV=[["#2f6f4f","#d7f0c2","#f4fbef"],["#0b6bcb","#ffd166","#eef5ff"],["#e8452c","#ffe1d6","#fff7f3"],["#1d1d22","#b8f5d0","#f2f2f2"],["#3b2fd1","#cfc6ff","#f5f3ff"],["#0e7c8c","#bdeef3","#f0fbfc"],["#1a4dff","#9fd0ff","#f3f7ff"]];
+const blk=(x,y,w,h,f,r=10)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const cover=(v,lay)=>{
+ const[bg,ac,pg]=CV[v];
+ let g=`<rect width="800" height="600" fill="${bg}"/><circle cx="${v%2?120:690}" cy="${v<3?90:520}" r="170" fill="${ac}" opacity=".35"/>`;
+ if(lay===2){[0,1,2].forEach(i=>{const x=130+i*190,y=i===1?70:110;g+=blk(x,y,160,330,"#111",28)+blk(x+8,y+8,144,314,pg,22)+blk(x+22,y+30,70,10,bg,5)+blk(x+22,y+56,116,80,i===1?ac:bg,14)+blk(x+22,y+150,110,10,"#00000033",5)+blk(x+22,y+168,80,10,"#00000022",5)+blk(x+22,y+196,116,50,"#fff",12)+blk(x+22,y+256,116,34,"#111",17)});return g}
+ g+=blk(90,90,620,470,pg,22)+`<path d="M90 140h620" stroke="#0000001a"/><circle cx="118" cy="115" r="7" fill="#ff5f57"/><circle cx="140" cy="115" r="7" fill="#febc2e"/><circle cx="162" cy="115" r="7" fill="#28c840"/>`+blk(300,104,200,22,"#00000012",11);
+ g+=blk(120,162,70,12,bg,6)+blk(500,160,50,10,"#0000002a",5)+blk(565,160,50,10,"#0000002a",5)+blk(630,156,52,20,bg,10);
+ if(lay===0){g+=blk(120,210,300,26,"#111",8)+blk(120,246,240,26,"#111",8)+blk(120,290,260,10,"#00000033",5)+blk(120,308,200,10,"#00000033",5)+blk(120,338,120,38,bg,19)+blk(450,200,232,190,ac,16)+`<circle cx="566" cy="295" r="54" fill="${bg}"/>`;}
+ else{g+=blk(230,205,340,28,"#111",8)+blk(270,243,260,28,"#111",8)+blk(250,288,300,10,"#00000033",5)+blk(340,316,120,36,bg,18);}
+ [0,1,2].forEach(i=>{g+=blk(120+i*190,410,182,120,i===1?ac:"#fff",14)+blk(136+i*190,430,40,40,i===1?bg:ac,10)+blk(136+i*190,486,120,10,"#00000033",5)+blk(136+i*190,504,90,10,"#00000022",5)});
+ return g};
+/* real presentation images per project: d = card cover, 0 hero, 1 spread, 2 detail, 3 full page, 4 extra */
+const IMG={6:{d:"img/bitflow-thumb.webp",0:"img/bitflow-hero.webp",1:"img/bitflow-spread.webp",2:"img/bitflow-security.webp",3:"img/bitflow-fullpage.webp",4:"img/bitflow-tablet.webp",5:"img/bitflow-pricing.webp",c:"img/bitflow-cover.webp",a1:"img/bitflow-ap1b.webp",a2:"img/bitflow-ap2b.webp",h1:"img/bitflow-h1.webp",g1:"img/bitflow-g1.webp",ov:"img/bitflow-ov.webp"}};
+["lumoflow","voltsflow","industryflow","glowflow","healiflow","rooflow"].forEach((n,i)=>{IMG[7+i]={d:`img/${n}-thumb.webp`,0:`img/${n}-hero.webp`,1:`img/${n}-spread.webp`,2:`img/${n}-detail.webp`,3:`img/${n}-tablet2.webp`,4:`img/${n}-tablet.webp`,5:`img/${n}-section.webp`,c:`img/${n}-cover.webp`,a1:`img/${n}-ap1b.webp`,a2:`img/${n}-ap2b.webp`,h1:`img/${n}-h1.webp`,g1:`img/${n}-g1.webp`,ov:`img/${n}-ov.webp`}});
+const svg=(k,lay)=>{const im=IMG[k]&&IMG[k][lay===undefined?"d":lay];return im?`<img src="${im}" alt="" decoding="async">`:`<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">${cover(k,lay??k%2)}</svg>`};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const wg=document.getElementById("wgrid");
+wg.innerHTML=P.map(p=>`<div><a class="slot" href="#${p.id}" aria-label="${esc(p.t)}"></a><a class="cap" href="#${p.id}"><h3>${esc(p.t)}</h3><span>${esc(p.k)}<i></i>${esc(p.y)}<em>→</em></span></a></div>`).join("");
+const fly=document.getElementById("fly");
+fly.innerHTML=P.map(p=>`<div class="fc">${svg(p.s)}<span class="vp">View project <b>↗</b></span></div>`).join("");
+const home=document.getElementById("home"),view=document.getElementById("view");
+const cards=[...fly.children],slots=[...wg.querySelectorAll(".slot")],stack=document.getElementById("stack");
+[...wg.children].forEach((w,i)=>{w.addEventListener("mouseenter",()=>{if(cur>.98)cards[i]&&cards[i].classList.add("hov")});w.addEventListener("mouseleave",()=>cards[i]&&cards[i].classList.remove("hov"))});
+const POSE=[{x:-.16,y:.06,r:-9},{x:.14,y:-.06,r:8},{x:.05,y:.1,r:3},{x:-.04,y:-.02,r:-4}];
+let A=[],B=[],end=1,cur=0,tgt=0,loop=0;
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp=v=>Math.min(1,Math.max(0,v));
+const measure=()=>{
+  if(home.hidden)return;
+  const sr=stack.getBoundingClientRect(),sy=scrollY,sx=scrollX;
+  const w=Math.min(sr.width*.8,sr.height*.82*4/3),h=w*.75;
+  A=POSE.map(o=>({cx:sr.left+sx+sr.width/2+o.x*sr.width,cy:sr.top+sy+sr.height/2+o.y*sr.height,w,h,r:o.r}));
+  B=slots.map(s=>{const r=s.getBoundingClientRect();return{x:r.left+sx,y:r.top+sy,cx:r.left+sx+r.width/2,cy:r.top+sy+r.height/2,w:r.width,h:r.height}});
+  cards.forEach((c,i)=>{c.style.width=B[i].w+"px";c.style.height=B[i].h+"px"});
+  end=Math.max(1,B[0].y-(A[0].cy-A[0].h/2)-40);
+  tgt=RM?1:clamp(scrollY/end);cur=tgt;
+  paint();
+};
+/* smooth ease-in-out (quint) for each card's travel */
+const ease=t=>t<.5?16*t**5:1-((-2*t+2)**5)/2;
+const L=(a,b,t)=>a+(b-a)*t;
+const paint=()=>{
+  if(!A.length)return;
+  cards.forEach((c,i)=>{
+    const t=ease(clamp(cur*1.18-i*.06));
+    const a=A[i],b=B[i];
+    const s=L(a.w/b.w,1,t);
+    const x=L(a.cx,b.cx,t)-b.w/2,y=L(a.cy,b.cy,t)-b.h/2;
+    c.style.transform=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) rotate(${L(a.r,0,t).toFixed(3)}deg) scale(${s.toFixed(4)})`;
+    c.style.zIndex=t>.995?1:20-i;
+  });
+};
+/* the cards follow the scroll with a soft lag, so motion glides instead of jumping */
+const tick=()=>{
+  cur+=(tgt-cur)*.1;
+  if(Math.abs(tgt-cur)<.0005)cur=tgt;
+  paint();
+  loop=cur===tgt?0:requestAnimationFrame(tick);
+};
+if(RM){stack.innerHTML=P.map((p,i)=>`<div class="fc" style="left:${10+POSE[i].x*100}%;top:${12+POSE[i].y*100}%;width:80%;aspect-ratio:4/3;height:auto;transform:rotate(${POSE[i].r}deg)">${svg(p.s)}</div>`).join("")}
+let raf=0;
+addEventListener("scroll",()=>{
+  tgt=RM?1:clamp(scrollY/end);
+  if(!loop)loop=requestAnimationFrame(tick);
+  if(!raf)raf=requestAnimationFrame(()=>{raf=0;tlFill()});
+},{passive:true});
+const ro=new ResizeObserver(()=>measure());ro.observe(document.body);
+document.fonts&&document.fonts.ready.then(measure);
+measure();
+
+const MQ=[["Product Design","product-design"],["Data-driven Design","data-driven-design"],["Design Systems","design-systems"],["Prototyping","prototyping"],["AI Workflows","ai-workflows"],["Interaction Design","interaction-design"],["Figma to Code","figma-to-code"],["UX Research","ux-research"]];
+const one=MQ.map(x=>`<span class="logo"><img src="img/icons/${x[1]}.svg" alt="" width="28" height="28">${esc(x[0])}</span>`).join("");
+document.getElementById("mtrack").innerHTML=one+one;
+
+const TI={pen:'<path d="M4 20l4-1 11-11-3-3L5 16z M14 6l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',img:'<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path d="M3 18l6-5 4 3 3-2 5 4" fill="none" stroke="currentColor" stroke-width="2"/>',frame:'<path d="M7 3v18M17 3v18M3 7h18M3 17h18" stroke="currentColor" stroke-width="2"/>',spark:'<path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/>',chat:'<path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z" fill="currentColor"/>',web:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="2"/>'};
+const LG={Illustrator:"img/logos/illustrator.png",Figma:"img/logos/figma.png",Photoshop:"img/logos/photoshop.png",Claude:"img/logos/claude.png",ChatGPT:"img/logos/chatgpt.png",Lovable:"img/logos/lovable.png",Framer:"img/logos/framer.png",Webflow:"img/logos/webflow.svg"};
+(document.getElementById("tools")||{}).innerHTML=[["Figma","frame"],["Webflow","web"],["Framer","web"],["Photoshop","img"],["Illustrator","pen"],["ChatGPT","chat"],["Claude","spark"],["Lovable","heart"]].map(t=>LG[t[0]]?`<span class="tool" tabindex="0"><i class="lg"><img src="${LG[t[0]]}" alt="${esc(t[0])}"></i><b>${esc(t[0])}</b></span>`:`<span class="tool" tabindex="0" aria-label="${esc(t[0])}"><i><svg viewBox="0 0 24 24">${TI[t[1]]}</svg></i><b>${esc(t[0])}</b></span>`).join("");
+(document.getElementById("chips")||{}).innerHTML=["UI/UX Design","Web Design","SaaS Design","Mobile App UI","Responsive Design","Landing Pages","User Flows","Wireframing","Prototyping","Interaction Design","Dashboard Design","UX Research","Usability Testing","Design Systems","Brand & Graphic Design","Illustration","Motion Design","Design QA","Developer Handoff"].map(s=>`<span>${esc(s)}</span>`).join("");
+const ent=a=>a.map(e=>`<div class="ent"><div class="when mono">${esc(e[0])}</div><div class="what mono">${esc(e[1])}</div><p>${esc(e[2])}</p></div>`).join("");
+document.getElementById("exp").innerHTML=ent([["Jan 2026 – Present","Senior UI/UX Designer — VictorFlow, Coimbatore","Owned design of 20+ Webflow and Framer templates and 5+ client websites, reviewed work from 3+ designers and ran design QA on every build."],["Jan 2024 – Dec 2025","Web Designer — VictorFlow, Coimbatore","Designed responsive Webflow and Framer templates and Figma component libraries, cutting repeat design effort by ~30% and dev revisions by ~20%."],["Jan 2021 – Dec 2023","Graphic & UI Designer — VictorFlow, Coimbatore","Designed 30+ social media creatives, device and print mockups, dashboards and mobile app UI kits in Figma."],["Aug 2018 – Dec 2020","Graphic Designer — Cyberspace Builder, Coimbatore","Designed 20+ business card, resume, greeting card and invoice templates, plus printable planners."]]);
+document.getElementById("edu").innerHTML=ent([["2013 – 2016","Bachelor of Computer Applications (BCA)","SS Arts and Science College, Pollachi–Coimbatore."]]);
+
+const SV=[
+ {t:"Website design",d:"Responsive websites and landing pages designed from your requirements, with a clear structure and polished visual design.",w:"2–4 weeks",a:`<rect width="400" height="400" fill="#ff5a3c"/><circle cx="200" cy="200" r="150" fill="#ff8467"/><circle cx="200" cy="200" r="104" fill="#fff"/><circle cx="200" cy="200" r="64" fill="#ff5a3c"/><circle cx="200" cy="200" r="26" fill="#fff"/><path d="M200 200L330 80" stroke="#111" stroke-width="10" stroke-linecap="round"/><path d="M318 64l34-8-8 34z" fill="#111"/>`},
+ {t:"Webflow & Framer",d:"Webflow and Framer templates and client sites, with reusable components and design QA so the build matches the design.",w:"2–3 weeks",a:`<rect width="400" height="400" fill="#cfc6ff"/><rect x="60" y="110" width="280" height="80" rx="40" fill="#fff"/><circle cx="300" cy="150" r="30" fill="#3b2fd1"/><rect x="60" y="220" width="280" height="80" rx="40" fill="#b9adff"/><circle cx="100" cy="260" r="30" fill="#fff"/><path d="M230 230l70 50-34 6 20 40-16 8-20-40-24 22z" fill="#111" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>`},
+ {t:"Mobile app UI",d:"User flows, wireframes and clean app screens in Figma, with prototypes and a developer-ready handoff.",w:"3–5 weeks",a:`<rect width="400" height="400" fill="#7fc8c2"/><rect y="250" width="400" height="150" fill="#5fb0aa"/><path d="M120 400c0-60 20-110 60-130l40 20-10 110z" fill="#c8865c"/><rect x="140" y="70" width="130" height="250" rx="24" fill="#111" transform="rotate(-6 205 195)"/><rect x="150" y="82" width="110" height="226" rx="16" fill="#fff" transform="rotate(-6 205 195)"/><g transform="rotate(-6 205 195)"><rect x="162" y="100" width="86" height="56" rx="10" fill="#ff5a3c"/><rect x="162" y="170" width="86" height="10" rx="5" fill="#ddd"/><rect x="162" y="190" width="60" height="10" rx="5" fill="#ddd"/><rect x="162" y="270" width="86" height="24" rx="12" fill="#111"/></g><path d="M150 300c20-10 40-6 60 4l4 30c-24 4-48 0-70-10z" fill="#d6956b"/>`},
+ {t:"Design systems",d:"Figma design systems with components, variants, auto layout and style guides that keep every page consistent.",w:"2–3 weeks",a:`<rect width="400" height="400" fill="#8fa3a8"/><rect x="40" y="90" width="130" height="220" rx="18" fill="#fff"/><rect x="230" y="90" width="130" height="220" rx="18" fill="#fff"/><rect x="56" y="110" width="98" height="60" rx="10" fill="#ffc53d"/><rect x="246" y="110" width="98" height="60" rx="10" fill="#3b2fd1"/><rect x="56" y="250" width="98" height="30" rx="15" fill="#111"/><path d="M154 265C200 265 200 140 246 140" stroke="#111" stroke-width="6" fill="none" stroke-dasharray="2 12" stroke-linecap="round"/><circle cx="246" cy="140" r="10" fill="#ff5a3c"/>`}
+];
+const SI=["img/svc-website.webp","img/svc-webflow.webp","img/svc-mobile.webp","img/svc-system.webp"];
+const sg=document.getElementById("sgrid");
+sg.innerHTML=SV.map((s,i)=>`<button class="sc${i===0?" on":""}" type="button" aria-expanded="${i===0}"><div class="im"><img src="${SI[i]}" alt="${esc(s.t)} illustration" loading="lazy" decoding="async"></div><div class="tx"><h3>${esc(s.t)}</h3><div class="more"><div><p>${esc(s.d)}</p><div class="tline"><span>Timeline</span><b>${esc(s.w)}</b></div></div></div></div></button>`).join("");
+const scs=[...sg.children];
+const act=c=>scs.forEach(x=>{const o=x===c;x.classList.toggle("on",o);x.setAttribute("aria-expanded",o)});
+scs.forEach(c=>{c.addEventListener("mouseenter",()=>{if(matchMedia("(hover:hover)").matches)act(c)});c.addEventListener("click",()=>act(c));c.addEventListener("focus",()=>act(c))});
+
+const tl=document.getElementById("tl"),fill=document.getElementById("fill");
+const tlFill=()=>{const r=tl.getBoundingClientRect();const v=Math.min(1,Math.max(0,(innerHeight*.6-r.top)/r.height));fill.style.height=(v*100)+"%"};
+tlFill();
+
+const dots=document.getElementById("dots"),menu=document.getElementById("menu");
+dots.addEventListener("click",e=>{e.stopPropagation();const o=menu.classList.toggle("open");dots.setAttribute("aria-expanded",o)});
+document.addEventListener("click",()=>{menu.classList.remove("open");dots.setAttribute("aria-expanded","false")});
+addEventListener("keydown",e=>{if(e.key==="Escape")menu.classList.remove("open")});
+{const rm=document.getElementById("rmod");const rOpen=e=>{e.preventDefault();rm.classList.add("open");document.body.style.overflow="hidden";document.getElementById("rclose").focus()};const rShut=()=>{rm.classList.remove("open");document.body.style.overflow=""};document.querySelectorAll("a[data-resume]").forEach(a=>a.addEventListener("click",rOpen));document.getElementById("rclose").addEventListener("click",rShut);rm.addEventListener("click",e=>{if(e.target===rm)rShut()});addEventListener("keydown",e=>{if(e.key==="Escape")rShut()})}
+const navEl=document.getElementById("nav");let navSm=null;const navChk=()=>{const v=scrollY>80;if(v!==navSm){navSm=v;navEl.classList.toggle("sm",v)}};addEventListener("scroll",navChk,{passive:true});navChk();
+
+
+
+/* views: #projects lists every project, #<project id> opens its page; any other hash is the home page */
+const capH=p=>`<a class="cap" href="#${p.id}"><h3>${esc(p.t)}</h3><span>${esc(p.k)}<i></i>${esc(p.y)}<em>→</em></span></a>`;
+const listing=()=>`<div class="vw"><a class="back" href="#top">← Home</a>
+ <div class="vh"><h1><span>Selected</span> projects</h1><p>Webflow website templates I designed for crypto, agency, healthcare, beauty, electrical, manufacturing and roofing businesses.</p></div>
+ <div class="whead" style="margin-bottom:20px"><span class="count">${ALL.length} projects</span></div>
+ <div class="wgrid">${ALL.map(p=>`<div><a class="pimg pc" href="#${p.id}" aria-label="${esc(p.t)}">${svg(p.s)}<span class="vp">View project <b>↗</b></span></a>${capH(p)}</div>`).join("")}</div></div>`;
+/* case study content (layout follows a narrative case study: challenge, results, stats, process, design approach, impact).
+   Put real details in CASE[id]; until then a clearly marked draft is shown. */
+const CASE={
+ lumoflow:{meta:[["Type","Webflow template"],["Industry","Creative agency"],["Pages","6 pages + 5 utility"]],
+  intro:"LumoFlow is a Webflow website template I designed for digital agencies, creative studios, startups and B2B service teams that want their own brand to look as bold as the work they sell.",
+  challenge:"An agency site has to prove taste in the first screen and then turn that attention into enquiries. LumoFlow needed a striking, image-led look, room to show case studies and services in depth, and clear pricing and contact paths, all without feeling like a generic business theme.",
+  results:["A full-bleed violet hero with an oversized light serif headline gives agencies an instantly memorable first impression.","Portfolio, services, process and pricing sections tell the agency story in a clear order, from proof to offer to contact.","Dark and light sections built from shared components let buyers restyle the whole site from a few colour and type settings."],
+  stats:[["14","Sections on the home page"],["6","Main pages, Home to Contact"],["5","Services cards with imagery"],["4","Steps in the process story"]],
+  process:[["Research & positioning","Studied premium agency and studio sites and listed what buyers need: portfolio, services, process, pricing, FAQ and articles."],["Information architecture","Planned six main pages and five utility pages, and ordered the home page from bold promise to proof, offer and contact."],["Wireframing","Sketched the hero, portfolio grid and services layout in low fidelity to balance large imagery with readable text."],["Visual design & components","Created the electric violet palette, oversized serif display type and dark service cards, then built them as reusable components."],["Webflow build & design QA","Reviewed the Webflow build, including background video and scroll interactions, on desktop, tablet and mobile."]],
+  approach:"Electric violet gradients and soft portrait photography set a confident, fashion-led mood. An elegant thin serif in uppercase carries the big headlines, while a friendly sans keeps body text easy to read. Black sections with a violet corner glow hold services and pricing, and light grey cards keep stats and partners calm.",
+  impact:"LumoFlow gives agencies a polished, story-driven website they can launch quickly and make their own, with every key page ready from portfolio to pricing.",
+  conclusion:"LumoFlow shows how I balance strong visual identity with a clear structure that guides visitors from first impression to enquiry.",
+  imgs:{hero:["h1"],gallery:[["d","g1"]],process:[["ov"]],approach:[["a1","a2"]]}},
+ healiflow:{meta:[["Type","Webflow template"],["Industry","Healthcare"],["Pages","8 pages + 5 utility"]],
+  intro:"HealiFlow is a Webflow website template I designed for hospitals, clinics and doctors who need a calm, trustworthy site where patients can find care and book quickly.",
+  challenge:"Healthcare visitors are often worried and in a hurry. The site needed to build trust at once, explain specialties simply, and put appointment booking within reach on every screen, while still giving clinics pages for doctors, services, pricing and blog.",
+  results:["A booking form sits right under the hero, so patients can request an appointment without hunting for it.","Specialties, doctors and patient reviews are presented in simple cards that are easy to scan.","Repeated booking calls to action and a clear navigation keep the next step obvious on every page."],
+  stats:[["15","Sections on the home page"],["8","Main pages, Home to Contact"],["3","Featured medical specialties"],["5","Utility pages, incl. style guide"]],
+  process:[["Research & content planning","Reviewed clinic and hospital websites and listed what patients look for first: services, doctors, booking and reviews."],["Information architecture","Planned eight main pages and ordered the home page from trust to services, doctors, reviews and booking."],["Wireframing","Wireframed the hero, booking form and service cards to keep booking visible early on every screen size."],["Visual design & components","Chose a calm medical blue with clean sans type, arched photo frames and soft light-blue panels, built as reusable components."],["Webflow build & design QA","Checked forms, cards and navigation on the built site across desktop, tablet and mobile."]],
+  approach:"A bright, friendly medical blue with white space keeps the site calm and clean. Arched photo frames and soft light-blue panels make the layout feel caring rather than clinical, and a geometric sans with strong headings keeps every message clear.",
+  impact:"HealiFlow helps clinics launch a professional, patient-friendly website with booking, doctors and services ready from day one.",
+  conclusion:"HealiFlow shows how I design for trust and speed: clear structure, calm visuals and the most important action always within reach.",
+  imgs:{hero:["h1"],gallery:[["d","g1"]],process:[["ov"]],approach:[["a1","a2"]]}},
+ glowflow:{meta:[["Type","Webflow template"],["Industry","Skincare & beauty"],["Pages","7 pages + 5 utility"]],
+  intro:"GlowFlow is a Webflow ecommerce template I designed for skincare and beauty brands that sell products online and also take salon or spa bookings.",
+  challenge:"Beauty shoppers decide with their eyes. GlowFlow needed to feel premium and soft, show products beautifully, and combine a full shop with services and appointment booking, without the page feeling busy.",
+  results:["Large product photography on warm, soft backgrounds makes every product look premium.","Categories, new arrivals and best sellers guide shoppers quickly from browsing to the cart.","Services and booking sit beside the shop, so one site serves both product sales and salon visits."],
+  stats:[["15","Sections on the home page"],["7","Main pages, incl. shop"],["6","Beauty services featured"],["4","Product categories on home"]],
+  process:[["Research & content planning","Studied beauty and skincare stores and listed the essentials: categories, products, services, booking, reviews and news."],["Information architecture","Planned the shop, appointment and content pages, and ordered the home page from hero to categories, services and products."],["Wireframing","Sketched product grids and the services layout to give products room while keeping prices and buttons clear."],["Visual design & components","Designed the peach and deep maroon palette, decorative serif headings and pill-shaped service cards as reusable components."],["Webflow build & design QA","Reviewed the Webflow ecommerce build, cart and booking flow on desktop, tablet and mobile."]],
+  approach:"Soft peach and cream backgrounds with deep maroon buttons create a warm, luxurious feel. A decorative serif gives headings an elegant beauty-brand voice, while clean product photography, thin borders and rounded pill cards keep the shop light and easy to browse.",
+  impact:"GlowFlow gives beauty brands a ready online store with booking built in, so they can sell products and fill appointments from one site.",
+  conclusion:"GlowFlow shows how I combine an elegant brand mood with a practical ecommerce structure.",
+  imgs:{hero:["h1"],gallery:[["d","g1"]],process:[["ov"]],approach:[["a1","a2"]]}},
+ voltsflow:{meta:[["Type","Webflow template"],["Industry","Electrical services"],["Pages","8 pages + 6 service"]],
+  intro:"VoltsFlow is a Webflow ecommerce template I designed for electricians and home-service businesses that take service requests and also sell products online.",
+  challenge:"People looking for an electrician want to know quickly that a company is safe, reliable and affordable, and how to reach it. VoltsFlow needed fast contact paths, clear services and pricing, real project proof and a working shop.",
+  results:["A quick service form in the hero lets visitors request help in seconds.","Services, a four-step work process and recent projects explain the work and build confidence.","Three pricing plans with a monthly and annual toggle, plus a shop and cart, turn interest into bookings and sales."],
+  stats:[["15","Sections on the home page"],["8","Main pages, incl. shop"],["6","Service detail pages"],["3","Pricing plans with toggle"]],
+  process:[["Research & content planning","Reviewed trade and home-service sites and listed what customers need: services, trust, pricing, projects and fast contact."],["Information architecture","Planned eight main pages and six service pages, and placed contact and quote options at every key point."],["Wireframing","Wireframed the hero with its service form, the service cards and the pricing table for quick scanning."],["Visual design & components","Paired strong job-site photography with bold orange calls to action and blue accents, built as reusable cards and sections."],["Webflow build & design QA","Checked the forms, pricing toggle, shop and cart on the built site across all screen sizes."]],
+  approach:"Real job-site photography with a dark overlay makes the hero feel professional and grounded. Bright safety-orange buttons and electric-blue accents point to every action, while white cards, simple line icons and a clean sans keep services and pricing easy to compare.",
+  impact:"VoltsFlow gives service businesses a complete website that captures leads, shows their work and sells products, ready to launch.",
+  conclusion:"VoltsFlow shows how I design conversion-focused service sites where the next step is always clear.",
+  imgs:{hero:["h1"],gallery:[["d","g1"]],process:[["ov"]],approach:[["a1","a2"]]}},
+ industryflow:{meta:[["Type","Webflow template"],["Industry","Manufacturing"],["Pages","9 pages + 5 utility"]],
+  intro:"IndustryFlow is a Webflow website template I designed for manufacturing, construction and industrial companies that serve clients across many sectors.",
+  challenge:"Industrial companies need to look established and capable, explain several areas of work, and make it easy to request a quote. IndustryFlow needed a strong, credible look with room for services, projects, locations, team and careers.",
+  results:["A three-slide hero introduces manufacturing, construction and resources, each with a quote button.","Service cards for solar energy, automotive, construction and aviation show range at a glance.","A world map with office details and employee count makes the company feel established and global."],
+  stats:[["11","Sections on the home page"],["9","Main pages, incl. team and careers"],["4","Industries in the services grid"],["3","Hero slides"]],
+  process:[["Research & content planning","Studied industrial and construction company sites and listed the content they rely on: services, projects, reach, quotes and careers."],["Information architecture","Planned nine main pages and ordered the home page from capability to services, process, reach, projects and quote."],["Wireframing","Wireframed the hero slider, services grid and map section to balance large photography with clear facts."],["Visual design & components","Combined industrial photography, bold orange accents and fine vertical grid lines into a strong, structured system."],["Webflow build & design QA","Reviewed the slider, forms and responsive layouts on the built site across devices."]],
+  approach:"Dramatic industrial photography sets a powerful tone, and a single bold orange marks every action. Thin vertical grid lines run behind the content to give the page an engineered, structured feel, while a sturdy sans and square cards keep it practical.",
+  impact:"IndustryFlow gives industrial businesses a credible, complete website that presents their capabilities and generates quote requests.",
+  conclusion:"IndustryFlow shows how I turn a complex, multi-sector business into a clear and confident website.",
+  imgs:{hero:["h1"],gallery:[["d","g1"]],process:[["ov"]],approach:[["a1","a2"]]}},
+ rooflow:{meta:[["Type","Webflow template"],["Industry","Roofing services"],["Pages","8 pages + 5 utility"]],
+  intro:"RooFlow is a Webflow website template I designed for roofing companies and contractors who want to stand out from typical trade websites.",
+  challenge:"Most roofing sites look the same. RooFlow needed a bold, memorable look that still covers what customers need: services, past projects, a simple process, reviews and a fast quote request.",
+  results:["A 3D orange ROOF headline on black gives the brand an unforgettable first screen.","Services, selected projects and a clear step-by-step process explain the work in plain language.","A free-quote form with a rating and reviews turns visitors into enquiries."],
+  stats:[["11","Sections on the home page"],["8","Main pages, incl. team and pricing"],["4","Roofing services featured"],["5","Utility pages, incl. style guide"]],
+  process:[["Research & content planning","Looked at roofing and contractor sites and listed the essentials: services, projects, process, reviews and quotes."],["Information architecture","Planned eight main pages and ordered the home page from bold promise to services, projects, process and quote."],["Wireframing","Wireframed the hero, services row and project cards to keep big visuals with short, clear text."],["Visual design & components","Designed the black and safety-orange system with 3D lettering, line icons and large project photo cards."],["Webflow build & design QA","Checked the built site, quote form and project pages on desktop, tablet and mobile."]],
+  approach:"A dark, black base with bright roof-tile orange gives RooFlow a bold, modern edge. A 3D orange ROOF wordmark anchors the hero, a technical grotesk with double-slash labels adds character, and large project photos with thin outlines keep the work in focus.",
+  impact:"RooFlow gives roofing businesses a distinctive, ready-to-launch website that looks premium and makes requesting a quote easy.",
+  conclusion:"RooFlow shows how a strong visual idea can make a trade business stand out while staying clear and useful.",
+  imgs:{hero:["h1"],gallery:[["d","g1"]],process:[["ov"]],approach:[["a1","a2"]]}},
+ bitflow:{
+  meta:[["Type","Webflow template"],["Industry","Crypto & blockchain"],["Pages","8 pages + 5 utility"]],
+  intro:"BitFlow is a Webflow website template I designed for crypto and blockchain brands: trading apps, wallets and portfolio tools that need to look secure, modern and easy to understand.",
+  challenge:"Crypto products ask people to trust them with their money. The website had to make security and credibility obvious within seconds, explain wallets, trading and data protection in simple words, and still give template buyers every page they need to launch: product, pricing, careers, blog and contact.",
+  results:["Trust signals sit right after the hero: a 55,000+ believers badge, global investor partners and a clear security message.","Real app screens, not abstract crypto art, show the product working, so features are easy to understand at a glance.","Every page is built from one set of shared components, so buyers can change content and colours without breaking the layout."],
+  stats:[["11","Sections on the home page"],["8","Main pages, Home to Blog"],["5","Utility pages, incl. style guide"],["3","Steps in the workflow story"]],
+  process:[["Research & content planning","Studied how crypto and fintech sites build trust, then listed the content a crypto brand needs: product, security, pricing, proof and news."],["Information architecture","Planned eight main pages and five utility pages, and ordered the home page from promise to proof to pricing."],["Wireframing","Sketched each section in low fidelity in Figma to balance text, app screens and calls to action before any visual design."],["Visual design & components","Designed the deep-blue hero, glass 3D icons and light card sections, then turned them into reusable components with variants and auto layout."],["Webflow build & design QA","Worked with the developers on the Webflow build and checked every page on desktop, tablet and mobile against the design."]],
+  approach:"A dark, deep-blue hero with a soft spotlight and glowing glass 3D objects sets a premium, secure mood. Feature, pricing and news sections switch to light sky-blue cards with generous spacing, while a black security band breaks the rhythm. Rounded corners, clean sans-serif type and bright blue buttons keep everything friendly and consistent.",
+  impact:"BitFlow gives crypto teams a complete, responsive website they can launch quickly. The shared components and style guide keep new pages consistent, and the clear structure makes a complex product feel simple for first-time visitors.",
+  conclusion:"BitFlow turns a complex, trust-heavy product into a calm, clear website. It shows how I work: understand the audience, design a consistent system, and stay close to development until the live site matches the design.",
+  imgs:{hero:["h1"],gallery:[["d","g1"]],process:[["ov"]],approach:[["a1","a2"]]}
+ }
+};
+const draft=p=>({
+ intro:`A client website I designed as a Web Designer, taking ${p.t} from the first brief to a developer-ready handoff.`,
+ challenge:`${p.t} needed a website that explains the product clearly, earns trust quickly and works well on every screen size.`,
+ results:["A clear page structure that leads from the main message to proof and a call to action.","Reusable sections and components that keep every page consistent.","A responsive design and tidy handoff, checked against the live build."],
+ stats:null,
+ process:[["Requirements & structure","Collected goals, audience and content from the client and mapped the sitemap and user flows."],["Wireframes","Built low-fidelity wireframes for the key pages and reviewed the layout with the client."],["Visual design","Set the typography, colour and imagery and designed responsive pages in Figma."],["Components & handoff","Turned the design into auto-layout components with variants and prepared notes for developers."],["Design QA","Checked the built site against the approved design and logged fixes until it matched."]],
+ approach:"A clean, modern look with clear typography, generous spacing and a consistent component style across every page.",
+ impact:"The final site gives the client a clear, consistent and responsive website that is easy to update.",
+ conclusion:`${p.t} shows how I work: understand the brief, design a clear and consistent system, and stay close to development until the live site matches the design.`,
+ imgs:{hero:[0],gallery:[[1,2,3]],process:[[1]],approach:[[0,2,1]]}
+});
+const single=p=>{
+ const i=ALL.indexOf(p),n=ALL[(i+1)%ALL.length],c=CASE[p.id]||draft(p),isD=!CASE[p.id];
+ const D=isD?' <span class="dft">Draft</span>':'';
+ const key=k=>isNaN(+k)||!IMG[p.s]?k:k;
+ const row=(r,cls="")=>`<div class="irow${cls} n${r.length}">${r.map(k=>`<div>${svg(p.s,typeof k==="string"&&!isNaN(+k)?+k:k)}</div>`).join("")}</div>`;
+ const rows=(a,cls)=>(a||[]).map(r=>row(r,cls)).join("");
+ const st=c.stats||[["","Add a result"],["","Add a result"],["","Add a result"],["","Add a result"]];
+ return `<div class="vw cs3"><a class="back" href="#projects">← All projects</a>
+ <header class="c3h"><h1>${esc(p.t)}</h1><p>${esc(c.intro)}</p>
+ <dl class="kv">${(c.meta||[["Client",p.t],["Role","Web Designer"],["Year",p.y]]).map(m=>`<div><dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd></div>`).join("")}</dl>
+ ${p.live?`<a class="cta pill" href="${esc(p.live)}" style="padding:7px 24px">View live template ↗</a>`:""}</header>
+ ${rows(c.imgs.hero.map(x=>[x])," itop")}
+ <section class="tx"><h2>Challenge${D}</h2><p>${esc(c.challenge)}</p></section>
+ <section class="tx"><h2>Results${D}</h2>${c.results.map(r=>`<p class="res">${esc(r)}</p>`).join("")}</section>
+ <section class="st4">${st.map(x=>`<div class="${x[0]?"":"empty"}"><b>${esc(x[0]||"—")}</b><span>${esc(x[1])}</span></div>`).join("")}</section>
+ ${rows(c.imgs.gallery," ap")}
+ <section class="tx"><h2>Process${D}</h2><ol class="steps">${c.process.map(x=>`<li><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></li>`).join("")}</ol></section>
+ ${rows(c.imgs.process," wide")}
+ <section class="tx"><h2>Design approach${D}</h2><p>${esc(c.approach)}</p></section>
+ ${rows(c.imgs.approach," ap")}
+ <section class="tx"><h2>Impact${D}</h2><p>${esc(c.impact)}</p></section>
+ <section class="tx"><h2>Conclusion${D}</h2><p>${esc(c.conclusion)}</p></section>
+ ${isD?'<p class="note" style="text-align:center">Sections marked Draft are written from my resume and the screens are placeholders, ready for the real brief, results and screenshots.</p>':''}
+ <a class="next" href="#${n.id}"><div><small>Next project</small><h3>${esc(n.t)} →</h3></div><div class="pimg">${svg(n.s)}</div></a></div>`};
+let lastView=null;
+const route=()=>{
+ const h=decodeURIComponent(location.hash.slice(1));
+ const p=ALL.find(x=>x.id===h);
+ const v=h==="projects"?"projects":p?h:null;
+ if(v){
+  view.innerHTML=v==="projects"?listing():single(p);
+  home.hidden=true;fly.hidden=true;view.hidden=false;
+  document.title=(v==="projects"?"Projects":p.t)+" · Renjith M";
+  scrollTo({top:0,behavior:"instant"});
+ }else{
+  const was=home.hidden;
+  home.hidden=false;fly.hidden=false;view.hidden=true;view.innerHTML="";
+  document.title="Renjith M Portfolio";
+  if(was){measure();const el=h&&document.getElementById(h);if(el)el.scrollIntoView({behavior:"instant"});else scrollTo({top:0,behavior:"instant"});measure()}
+ }
+ lastView=v;
+};
+addEventListener("hashchange",route);
+route();
+}
+</script>
+</body>
+</html>
