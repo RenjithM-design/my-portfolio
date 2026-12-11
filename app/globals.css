@@ -325,3 +325,34 @@ nav.sm .ncv{margin-left:auto}
 .rbar button{width:40px;padding:0;justify-content:center}
 .rscroll{overflow:auto;background:var(--panel);padding:16px}
 .rscroll img{display:block;width:100%;height:auto;border-radius:8px;background:#fff;box-shadow:0 4px 20px rgb(0 0 0/.08)}
+
+/* ---- Mobile fixes (added after the design port) ---- */
+/* the tilted hero cards stick out past the screen edge; stop sideways page scroll on phones */
+html{overflow-x:clip}
+@media(max-width:420px){
+  .navpill{gap:6px}
+  .navpill .ava{width:36px;height:36px}
+  .who{padding-right:0}
+  .who b{font-size:15px}
+  .dots{width:36px}
+  .avail{font-size:12px;padding:6px 12px 6px 9px}
+  .chips{gap:6px}
+  .chips span{font-size:12px;padding:6px 9px}
+  .box{padding:18px 16px}
+  #exp,#edu{padding:4px}
+  #exp .ent,#edu .ent{padding:14px 12px}
+}
+@media(max-width:360px){
+  .ncv{padding:0 12px;gap:6px}
+  .avail{font-size:11px}
+}
+@media(max-width:480px){
+  .rmod{padding:12px}
+  .rbar{padding:8px 8px 8px 14px;gap:8px}
+  .rbar b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rbar a,.rbar button{height:36px;white-space:nowrap}
+  .rbar a{padding:0 12px}
+  .rbar button{width:36px}
+  .rscroll{padding:10px}
+}
+@media(max-width:400px){.rbar .rname{display:none}}

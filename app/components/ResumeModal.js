@@ -37,7 +37,9 @@ export default function ResumeModal() {
     >
       <div className="rbox">
         <div className="rbar">
-          <b>Resume — {site.name}</b>
+          <b>
+            Resume<span className="rname"> — {site.name}</span>
+          </b>
           <a className="dk" href={site.resumePdf} target="_blank" rel="noopener">
             Open PDF
           </a>
