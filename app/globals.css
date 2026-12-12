@@ -338,3 +338,15 @@ html{overflow-x:clip}
   .ncv{padding:0 12px;gap:6px}
   .avail{font-size:11px}
 }
+
+/* ---- Hero cards: flying on desktop, still on phones/tablets and for reduced motion ---- */
+/* keep the query in sync with STATIC in HeroWork.js */
+.stack .fc,.slot>img,.slot>.vp{display:none}
+@media (max-width:820px),(prefers-reduced-motion:reduce){
+  #fly{display:none}
+  .stack{container-type:size;isolation:isolate}
+  .stack .fc{display:block;width:min(80cqw,109.3cqh);aspect-ratio:4/3;will-change:auto}
+  .slot{overflow:hidden;box-shadow:0 18px 40px rgb(0 0 0/.18)}
+  .slot>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s}
+}
+@media (max-width:820px) and (hover:hover),(prefers-reduced-motion:reduce) and (hover:hover){.slot>.vp{display:inline-flex}}

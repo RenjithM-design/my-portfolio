@@ -17,6 +17,10 @@ const clamp = (v) => Math.min(1, Math.max(0, v));
 const FOLLOW = 90;
 const lerp = (a, b, t) => a + (b - a) * t;
 
+// Phones, tablets and reduced motion: no flying cards. The stack stays in the hero and the
+// grid shows its own images, so everything scrolls normally. Keep in sync with globals.css.
+const STATIC = "(max-width:820px), (prefers-reduced-motion:reduce)";
+
 export default function HeroWork() {
   const featured = projects.slice(0, work.featuredCount);
   const stackRef = useRef(null);
@@ -25,11 +29,9 @@ export default function HeroWork() {
   const cardRefs = useRef([]);
   const curRef = useRef(0);
   const [hov, setHov] = useState(-1);
-  const [reduced, setReduced] = useState(false);
 
   useLayoutEffect(() => {
-    const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setReduced(RM);
+    const still = window.matchMedia(STATIC);
     const stack = stackRef.current;
     const slots = slotRefs.current;
     const cards = cardRefs.current;
@@ -57,10 +59,13 @@ export default function HeroWork() {
       });
     };
 
-    const progress = () => (RM ? 1 : clamp(window.scrollY / end));
+    const progress = () => clamp(window.scrollY / end);
 
     const measure = () => {
-      if (!stack) return;
+      if (still.matches) {
+        ready = false;
+        return;
+      }
       const sr = stack.getBoundingClientRect(),
         sy = window.scrollY,
         sx = window.scrollX;
@@ -87,7 +92,7 @@ export default function HeroWork() {
       end = Math.max(1, Math.min(B[0].y - (A[0].cy - A[0].h / 2) - 40, workStop));
       tgt = progress();
       // only snap on first load; later layout changes must not make the cards jump
-      if (!ready || RM) curRef.current = tgt;
+      if (!ready) curRef.current = tgt;
       ready = true;
       paint();
       start();
@@ -111,11 +116,13 @@ export default function HeroWork() {
     };
 
     const onScroll = () => {
+      if (still.matches) return;
       tgt = progress();
       start();
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
+    still.addEventListener("change", measure);
     const ro = new ResizeObserver(() => measure());
     ro.observe(document.body);
     let alive = true;
@@ -125,6 +132,7 @@ export default function HeroWork() {
     return () => {
       alive = false;
       window.removeEventListener("scroll", onScroll);
+      still.removeEventListener("change", measure);
       ro.disconnect();
       if (loop) cancelAnimationFrame(loop);
     };
@@ -150,23 +158,20 @@ export default function HeroWork() {
           </a>
         </div>
         <div className="stack" id="stack" ref={stackRef} aria-hidden="true">
-          {reduced &&
-            featured.map((p, i) => (
-              <div
-                key={p.id}
-                className="fc"
-                style={{
-                  left: `${10 + POSE[i].x * 100}%`,
-                  top: `${12 + POSE[i].y * 100}%`,
-                  width: "80%",
-                  aspectRatio: "4/3",
-                  height: "auto",
-                  transform: `rotate(${POSE[i].r}deg)`,
-                }}
-              >
-                <img src={p.images.thumb} alt="" decoding="async" />
-              </div>
-            ))}
+          {featured.map((p, i) => (
+            <div
+              key={p.id}
+              className="fc"
+              style={{
+                left: `${50 + POSE[i].x * 100}%`,
+                top: `${50 + POSE[i].y * 100}%`,
+                transform: `translate(-50%,-50%) rotate(${POSE[i].r}deg)`,
+                zIndex: featured.length - i,
+              }}
+            >
+              <img src={p.images.thumb} alt="" decoding="async" />
+            </div>
+          ))}
         </div>
       </section>
 
@@ -184,7 +189,12 @@ export default function HeroWork() {
               }}
               onMouseLeave={() => setHov(-1)}
             >
-              <Link className="slot" href={`/projects/${p.id}`} aria-label={p.title} ref={(el) => (slotRefs.current[i] = el)} />
+              <Link className="slot pc" href={`/projects/${p.id}`} aria-label={p.title} ref={(el) => (slotRefs.current[i] = el)}>
+                <img src={p.images.thumb} alt="" decoding="async" />
+                <span className="vp">
+                  View project <b>↗</b>
+                </span>
+              </Link>
               <Link className="cap" href={`/projects/${p.id}`}>
                 <h3>{p.title}</h3>
                 <span>
