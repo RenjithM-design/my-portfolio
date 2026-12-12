@@ -21,6 +21,7 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/renjith-m",
   linkedinHandle: "renjith-m",
   behance: "https://www.behance.net/renjithm",
+  behanceHandle: "renjithm",
 };
 
 export const nav = {
