@@ -13,13 +13,14 @@ const POSE = [
 ];
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
-/* smooth ease-in-out (quint) for each card's travel */
-const ease = (t) => (t < 0.5 ? 16 * t ** 5 : 1 - (-2 * t + 2) ** 5 / 2);
+// How quickly the cards catch up with the scroll, in ms (higher = softer)
+const FOLLOW = 90;
 const lerp = (a, b, t) => a + (b - a) * t;
 
 export default function HeroWork() {
   const featured = projects.slice(0, work.featuredCount);
   const stackRef = useRef(null);
+  const workRef = useRef(null);
   const slotRefs = useRef([]);
   const cardRefs = useRef([]);
   const curRef = useRef(0);
@@ -36,13 +37,16 @@ export default function HeroWork() {
       B = [],
       end = 1,
       tgt = 0,
-      loop = 0;
+      loop = 0,
+      last = 0,
+      ready = false;
 
     const paint = () => {
       if (!A.length) return;
       cards.forEach((c, i) => {
         if (!c) return;
-        const t = ease(clamp(curRef.current * 1.18 - i * 0.06));
+        // linear: every card moves in step with the scroll, at one constant speed
+        const t = curRef.current;
         const a = A[i],
           b = B[i];
         const s = lerp(a.w / b.w, 1, t);
@@ -52,6 +56,8 @@ export default function HeroWork() {
         c.style.zIndex = t > 0.995 ? 1 : 20 - i;
       });
     };
+
+    const progress = () => (RM ? 1 : clamp(window.scrollY / end));
 
     const measure = () => {
       if (!stack) return;
@@ -76,23 +82,37 @@ export default function HeroWork() {
         c.style.width = B[i].w + "px";
         c.style.height = B[i].h + "px";
       });
-      end = Math.max(1, B[0].y - (A[0].cy - A[0].h / 2) - 40);
-      tgt = RM ? 1 : clamp(window.scrollY / end);
-      curRef.current = tgt;
+      // finish by the time the "Latest projects" heading reaches its #work link position
+      const workStop = workRef.current.getBoundingClientRect().top + sy - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop || 0);
+      end = Math.max(1, Math.min(B[0].y - (A[0].cy - A[0].h / 2) - 40, workStop));
+      tgt = progress();
+      // only snap on first load; later layout changes must not make the cards jump
+      if (!ready || RM) curRef.current = tgt;
+      ready = true;
       paint();
+      start();
     };
 
-    /* the cards follow the scroll with a soft lag, so motion glides instead of jumping */
-    const tick = () => {
-      curRef.current += (tgt - curRef.current) * 0.1;
-      if (Math.abs(tgt - curRef.current) < 0.0005) curRef.current = tgt;
+    /* a soft follow rounds off the start, the landing and uneven touch scrolling;
+       time-based, so it feels the same on 60Hz and 120Hz screens */
+    const tick = (now) => {
+      const dt = Math.max(0, now - last);
+      last = now;
+      tgt = progress(); // read every frame: scroll events can arrive late or unevenly
+      curRef.current += (tgt - curRef.current) * (1 - Math.exp(-dt / FOLLOW));
+      if (Math.abs(tgt - curRef.current) < 0.0002) curRef.current = tgt;
       paint();
       loop = curRef.current === tgt ? 0 : requestAnimationFrame(tick);
     };
+    const start = () => {
+      if (loop || curRef.current === tgt) return;
+      last = performance.now();
+      loop = requestAnimationFrame(tick);
+    };
 
     const onScroll = () => {
-      tgt = RM ? 1 : clamp(window.scrollY / end);
-      if (!loop) loop = requestAnimationFrame(tick);
+      tgt = progress();
+      start();
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -150,7 +170,7 @@ export default function HeroWork() {
         </div>
       </section>
 
-      <section className="sec" id="work" style={{ paddingTop: "clamp(24px,4vw,56px)" }}>
+      <section className="sec" id="work" ref={workRef} style={{ paddingTop: "clamp(24px,4vw,56px)" }}>
         <div className="whead">
           <h2>{work.title}</h2>
           <p>{work.text}</p>
