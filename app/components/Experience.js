@@ -22,7 +22,7 @@ export default function Experience() {
     const tlFill = () => {
       const r = tlRef.current.getBoundingClientRect();
       const v = Math.min(1, Math.max(0, (window.innerHeight * 0.6 - r.top) / r.height));
-      fillRef.current.style.height = v * 100 + "%";
+      fillRef.current.style.transform = `scaleY(${v})`;
     };
     const onScroll = () => {
       if (!raf)
@@ -96,7 +96,7 @@ export default function Experience() {
             <div className="tools" id="tools">
               {tools.map((t) => (
                 <span className="tool" tabIndex={0} key={t.name}>
-                  <i className="lg">
+                  <i>
                     <img src={t.logo} alt={t.name} />
                   </i>
                   <b>{t.name}</b>
