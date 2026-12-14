@@ -17,7 +17,7 @@ export default function Footer() {
             </a>
           </div>
           <div>
-            <small>Call me</small>
+            <small>Phone</small>
             <a className="v" href={`tel:${links.phone}`}>
               {links.phoneDisplay}
             </a>
