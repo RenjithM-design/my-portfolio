@@ -16,7 +16,9 @@ export default function ProjectCard({ project: p }) {
           {p.category}
           <i></i>
           {p.platform}
-          <em>→</em>
+          <em aria-hidden="true">
+            <b>↗</b>
+          </em>
         </span>
       </Link>
     </div>

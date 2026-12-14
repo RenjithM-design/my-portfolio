@@ -3,6 +3,7 @@ import "./globals.css";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import SmoothScroll from "./components/SmoothScroll";
+import CardCursor from "./components/CardCursor";
 import { site } from "./data";
 
 const geist = Geist({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-geist" });
@@ -24,6 +25,7 @@ export default function RootLayout({ children }) {
     <html lang="en" data-scroll-behavior="smooth" className={`${geist.variable} ${inter.variable} ${geistMono.variable}`}>
       <body>
         <SmoothScroll />
+        <CardCursor />
         <Nav />
         <main>{children}</main>
         <Footer />
