@@ -2,11 +2,11 @@
 
 export const site = {
   name: "Renjith M",
-  role: "Senior UI/UX Designer",
+  role: "UI/UX & Graphic Designer",
   location: "Palakkad, Kerala",
   title: "Renjith M Portfolio",
   description:
-    "Portfolio of Renjith M, Senior UI/UX Designer: Webflow and Framer templates, client websites and mobile app screens.",
+    "Portfolio of Renjith M, UI/UX & Graphic Designer: Webflow and Framer templates, client websites and mobile app screens.",
   avatar: "/img/renjith-avatar-2.webp",
   portrait: "/img/renjith-portrait.webp",
   resumePdf: "/Renjith-M-Resume.pdf",
@@ -42,10 +42,10 @@ export const nav = {
 };
 
 export const hero = {
-  badge: "UI/UX Designer · Available for projects",
+  badge: "UI/UX & Graphic Designer · Available for projects",
   titleTop: "Design that",
   titleBottom: "feels effortless.",
-  leadStrong: "Senior UI/UX designer with 7+ years of experience.",
+  leadStrong: "UI/UX & Graphic Designer with 7+ years of experience.",
   lead: "I design Webflow and Framer templates, client websites and mobile app screens, from wireframes to developer-ready handoff.",
   cta: "See selected work →",
 };
@@ -81,7 +81,7 @@ export const about = {
 };
 
 export const aboutMyself =
-  "Senior UI/UX Designer with 7+ years of experience in Webflow and Framer templates, client websites, mobile app screens and brand assets. Strong in Figma design systems, responsive web design and developer-ready handoff.";
+  "UI/UX & Graphic Designer with 7+ years of experience in Webflow and Framer templates, client websites, mobile app screens and brand assets. Strong in Figma design systems, responsive web design and developer-ready handoff.";
 
 export const numbers = [
   { value: "7+", label: "Years of experience" },
