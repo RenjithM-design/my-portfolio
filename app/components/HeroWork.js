@@ -201,9 +201,6 @@ export default function HeroWork() {
                   {p.category}
                   <i></i>
                   {p.platform}
-                  <em aria-hidden="true">
-            <b>↗</b>
-          </em>
                 </span>
               </Link>
             </div>
