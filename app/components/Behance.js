@@ -1,4 +1,5 @@
 import { behance, links } from "../data";
+import { getBehancePosts } from "../behance-feed";
 
 const Card = ({ item, dup }) => (
   <a className="bec" href={item.href} target="_blank" rel="noopener noreferrer" tabIndex={dup ? -1 : undefined}>
@@ -11,7 +12,8 @@ const Card = ({ item, dup }) => (
   </a>
 );
 
-export default function Behance() {
+export default async function Behance() {
+  const posts = await getBehancePosts();
   return (
     <section className="beh" id="behance">
       <div className="beh-h">
@@ -26,12 +28,12 @@ export default function Behance() {
       </div>
       <div className="bewrap">
         <div className="betrack">
-          {behance.items.map((item) => (
+          {posts.map((item) => (
             <Card key={item.href} item={item} />
           ))}
           {/* duplicated set keeps the marquee loop seamless */}
           <span className="bedup" aria-hidden="true" style={{ display: "contents" }}>
-            {behance.items.map((item) => (
+            {posts.map((item) => (
               <Card key={item.href} item={item} dup />
             ))}
           </span>
