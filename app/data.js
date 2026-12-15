@@ -158,10 +158,10 @@ export const behance = {
   title: "on Behance.",
   cta: "View Behance profile ↗",
   // New Behance posts show up on their own: the site reads this RSS feed and refreshes it
-  // at most once an hour. The items below are the fallback when the feed can't be reached,
+  // at most every 10 minutes. The items below are the fallback when the feed can't be reached,
   // and supply the hand-picked title, text and sharper image for posts they match.
   feed: "https://www.behance.net/feeds/user?username=renjithm",
-  refreshSeconds: 3600,
+  refreshSeconds: 600,
   max: 12,
   items: [
     { title: "VoltsFlow", text: "Electrician Webflow template", image: "/img/be-voltsflow.webp", href: "https://www.behance.net/gallery/259746305/VoltsFlow-Electrician-Webflow-Template" },
