@@ -9,7 +9,8 @@ export const site = {
     "Portfolio of Renjith M, UI/UX & Graphic Designer: Webflow and Framer templates, client websites and mobile app screens.",
   avatar: "/img/renjith-avatar-2.webp",
   portrait: "/img/renjith-portrait.webp",
-  resumePdf: "/Renjith-M-Resume.pdf",
+  // resume on Google Drive (shared as "Anyone with the link")
+  resumeUrl: "https://drive.google.com/file/d/1CQb-ZDvzcZqAQdBD_YiuEaU-opaB5IxJ/view?usp=sharing",
   resumeImage: "/img/resume-2.webp",
   copyright: "© 2026 Renjith M — All rights reserved",
 };
