@@ -158,9 +158,9 @@ export const behance = {
   titleGrey: "Latest work",
   title: "on Behance.",
   cta: "View Behance profile ↗",
-  // New Behance posts show up on their own: the site reads this RSS feed and refreshes it
-  // at most every 10 minutes. The items below are the fallback when the feed can't be reached,
-  // and supply the hand-picked title, text and sharper image for posts they match.
+  // The Behance strip reads this RSS feed and refreshes it at most every 10 minutes,
+  // so new posts, new covers and edits on Behance show up by themselves.
+  // The items below are only shown if the feed can't be reached.
   feed: "https://www.behance.net/feeds/user?username=renjithm",
   refreshSeconds: 600,
   max: 12,
